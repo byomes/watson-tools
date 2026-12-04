@@ -87,6 +87,11 @@ const nextConfig: NextConfig = {
         source: "/thrift",
         destination: "/thrift/index.html",
       },
+      // Baby cam (2026-12-03): private forward to the Kit camera on the home LAN. The video never touches Vercel.
+      {
+        source: "/babycam",
+        destination: "/babycam/index.html",
+      },
       // Exact-match /ham separately: "/ham/:path*" alone rewrites a bare
       // /ham request to ".../ham/" (trailing slash), which hamprep then
       // 308s back to "/ham" — a redirect loop on the primary entry URL.

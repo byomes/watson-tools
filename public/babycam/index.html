@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<title>Baby cam</title>
+<style>
+:root{--bg:#faf7f2;--fg:#1f1b16;--mut:#7a7167;--ac:#2f6f5e}
+@media(prefers-color-scheme:dark){:root{--bg:#161412;--fg:#f1ece4;--mut:#a39a8e;--ac:#6fc2a9}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;text-align:center;padding:18vh 24px 24px}
+h1{margin:0 0 6px}p{color:var(--mut);margin:0 0 14px}#help{display:none}a.btn{display:inline-block;background:var(--ac);color:var(--bg);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;margin:4px}
+</style>
+</head>
+<body>
+<h1>Baby cam</h1>
+<p id="go">Opening the live feed...</p>
+<div id="help">
+  <p>Could not reach the camera. It only plays on the home Wi-Fi, or on Tailscale away from home.</p>
+  <a class="btn" href="http://192.168.1.202:8889/baby">Home Wi-Fi</a>
+  <a class="btn" href="http://thekit.tail0243ff.ts.net:8889/baby">Tailscale</a>
+  <p style="margin-top:14px"><a href="http://192.168.1.202:8888/baby" style="color:var(--mut)">Backup stream (a few seconds behind)</a></p>
+</div>
+<script>
+setTimeout(function(){location.replace('http://192.168.1.202:8889/baby')},150);
+setTimeout(function(){document.getElementById('go').style.display='none';document.getElementById('help').style.display='block'},4000);
+</script>
+</body>
+</html>
