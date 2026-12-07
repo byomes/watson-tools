@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { isUnknownNumber, type ListThread, type ThreadFilter } from './threadListLogic'
+import { AVATAR_COLORS, avatarColorIndex, avatarInitials } from './avatarLogic'
 
 type Thread = ListThread & {
   last_message_at: string | null
@@ -12,28 +13,43 @@ type Thread = ListThread & {
   participants: { phone: string; contact_name: string | null }[]
   group_name: string | null
 }
-type Colors = { line: string; ink: string; inkSoft: string; moss: string; clay: string; claySoft: string; tagblueSoft: string; surface: string }
+type Colors = { line: string; ink: string; inkSoft: string; moss: string; clay: string; claySoft: string; tagblueSoft: string; surface: string; surfaceAlt?: string }
 
 function oneHourFromNow(): string {
   return new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' ')
 }
+
+// Plain-list layout from the iPhone app: the text column starts 16pt in, after the
+// 10pt unread dot, the 12pt gap, the 44pt avatar and another 12pt gap (78pt total).
+const TEXT_COLUMN_OFFSET = 16 + 78
 
 export function ThreadFilters({ value, onChange, colors }: { value: ThreadFilter; onChange: (value: ThreadFilter) => void; colors: Colors }) {
   const choices: { value: ThreadFilter; label: string }[] = [
     { value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' },
     { value: 'groups', label: 'Groups' }, { value: 'unknown', label: 'Unknown numbers' },
   ]
-  return <div className="flex gap-2 overflow-x-auto px-5 pb-3" aria-label="Conversation filters">
-    {choices.map((choice) => <button key={choice.value} type="button" aria-pressed={value === choice.value} onClick={() => onChange(choice.value)} className="flex-none rounded-full border px-3 py-1.5 text-xs font-medium" style={{ borderColor: value === choice.value ? colors.moss : colors.line, background: value === choice.value ? colors.moss : colors.surface, color: value === choice.value ? 'white' : colors.ink }}>{choice.label}</button>)}
+  return <div className="flex gap-2 overflow-x-auto px-4 pb-2" aria-label="Conversation filters">
+    {choices.map((choice) => {
+      const selected = value === choice.value
+      return <button key={choice.value} type="button" aria-pressed={selected} onClick={() => onChange(choice.value)} className="flex-none rounded-full px-3.5 py-1 text-[15px] font-medium" style={{ background: selected ? colors.moss : colors.surfaceAlt ?? colors.surface, color: selected ? '#FFFFFF' : colors.ink }}>{choice.label}</button>
+    })}
   </div>
 }
 
-export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previewText, onOpen, onPin, onPatch, onAddContact }: {
+function AvatarCircle({ name, isGroup, dark }: { name: string; isGroup: boolean; dark: boolean }) {
+  const palette = dark ? AVATAR_COLORS.dark : AVATAR_COLORS.light
+  const color = palette[avatarColorIndex(name)]
+  return <div aria-hidden="true" className="w-11 h-11 rounded-full flex-none flex items-center justify-center text-[17px] font-semibold overflow-hidden" style={{ background: `${color}29`, color }}>
+    {isGroup ? <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" /><circle cx="17" cy="9" r="2.8" /><path d="M16 13.2c3.1.2 5.5 2.4 5.5 5.3h-4.1c0-2-.5-3.9-1.4-5.3z" /></svg> : avatarInitials(name)}
+  </div>
+}
+
+export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previewText, onOpen, onPin, onPatch, onAddContact, dark = false }: {
   thread: Thread; pinned: boolean; colors: Colors; displayName: (thread: Thread) => string
   fmtTime: (value: string | null) => string; previewText: (value: string | null) => string | null
   onOpen: () => void; onPin: () => void
   onPatch: (patch: { unread?: number; muted?: boolean; snoozed_until?: string | null; state?: 'open' | 'archived' }) => void
-  onAddContact: () => void
+  onAddContact: () => void; dark?: boolean
 }) {
   const [side, setSide] = useState<'left' | 'right' | null>(null)
   const rowRef = useRef<HTMLDivElement>(null)
@@ -78,34 +94,36 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
     }
   }, [])
   function action(label: string, run: () => void) {
-    return <button type="button" className="rounded-lg border px-2 py-1.5 text-xs font-medium" style={{ borderColor: colors.line, color: colors.ink, background: colors.surface }} onClick={() => { run(); setSide(null) }}>{label}</button>
+    return <button type="button" className="rounded-full px-3.5 py-1.5 text-[15px] font-medium" style={{ background: colors.surfaceAlt ?? colors.surface, color: colors.moss }} onClick={() => { run(); setSide(null) }}>{label}</button>
   }
   function toggleSnooze() {
     onPatch({ snoozed_until: thread.snoozed_until ? null : oneHourFromNow() })
   }
-  return <div ref={rowRef} className="border-b" style={{ borderColor: colors.line }}>
-    <button type="button" onClick={onOpen} className="w-full text-left px-5 py-3 flex items-start gap-3" style={{ background: thread.highlight_note ? colors.claySoft : thread.unread ? colors.tagblueSoft : 'transparent', boxShadow: thread.highlight_note ? `inset 3px 0 0 0 ${colors.clay}` : thread.unread ? `inset 3px 0 0 0 ${colors.moss}` : undefined }}>
-      <div className="w-11 h-11 rounded-full flex-none flex items-center justify-center text-white text-sm font-semibold" style={{ background: colors.moss }}>{displayName(thread).slice(0, 2).toUpperCase()}</div>
+  const name = displayName(thread)
+  const preview = thread.draft_text ? null : previewText(thread.last_message_preview)
+  return <div ref={rowRef} className="relative">
+    <button type="button" onClick={onOpen} className="w-full text-left pl-4 pr-4 py-2 flex items-center gap-3">
+      <span aria-hidden="true" className="flex-none w-2.5 h-2.5 rounded-full" style={{ background: thread.unread ? colors.moss : 'transparent' }} />
+      <AvatarCircle name={name} isGroup={thread.is_group} dark={dark} />
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2">
-          <span className={`inline-flex items-center gap-1 min-w-0 text-sm ${thread.unread ? 'font-bold' : 'font-medium'}`}>
-            {pinned && <span aria-label="Pinned" title="Pinned">📌</span>}
-            {thread.muted && <span aria-label="Muted" title="Muted">🔕</span>}
-            {thread.snoozed_until && <span aria-label="Snoozed" title="Snoozed">◷</span>}
-            <span className="truncate">{displayName(thread)}</span>
+          <span className={`inline-flex items-center gap-1 min-w-0 text-[17px] ${thread.unread ? 'font-bold' : 'font-semibold'}`} style={{ color: colors.ink }}>
+            {pinned && <svg aria-label="Pinned" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style={{ color: colors.inkSoft }} className="flex-none"><path d="M16 3l5 5-2 1-3 3 1 5-2 2-3-3-5 5-1-1 5-5-3-3 2-2 5 1 3-3z" /></svg>}
+            {thread.muted && <span aria-label="Muted" title="Muted" className="text-[13px]">🔕</span>}
+            {thread.snoozed_until && <span aria-label="Snoozed" title="Snoozed" className="text-[13px]">◷</span>}
+            <span className="truncate">{name}</span>
           </span>
-          <span className="text-xs flex-none font-mono" style={{ color: thread.unread ? colors.moss : colors.inkSoft }}>{fmtTime(thread.last_message_at)}</span>
+          <span className="text-[15px] flex-none" style={{ color: thread.unread ? colors.moss : colors.inkSoft }}>{fmtTime(thread.last_message_at)}</span>
         </div>
-        {thread.highlight_note && <div className="text-xs font-semibold mb-0.5" style={{ color: colors.clay }}>{thread.highlight_note}</div>}
-        <div className="flex items-center justify-between gap-2">
-          <span className={`text-sm truncate ${thread.unread ? 'font-semibold' : ''}`} style={{ color: thread.unread ? colors.ink : colors.inkSoft }}>
-            {thread.draft_text ? <><strong style={{ color: colors.clay }}>Draft</strong> · {thread.draft_text}</> : previewText(thread.last_message_preview)}
-          </span>
-          {!!thread.unread && <span className="w-2.5 h-2.5 rounded-full flex-none" style={{ background: colors.moss }} />}
+        {thread.highlight_note && <div className="text-[13px] leading-snug" style={{ color: colors.clay }}>{thread.highlight_note}</div>}
+        <div className="text-[15px] leading-snug line-clamp-2" style={{ color: thread.unread ? colors.ink : colors.inkSoft }}>
+          {thread.draft_text ? <><strong style={{ color: colors.clay }}>Draft</strong> · {thread.draft_text}</> : preview}
         </div>
       </div>
     </button>
-    {side && <div className="flex flex-wrap gap-2 px-5 pb-2" aria-label="Conversation actions">
+    {/* Separator starts at the text column, like Messages. */}
+    <div aria-hidden="true" className="absolute bottom-0 right-0 h-px" style={{ left: TEXT_COLUMN_OFFSET, background: colors.line }} />
+    {side && <div className="flex flex-wrap gap-2 px-4 pb-2" aria-label="Conversation actions">
       {side === 'right' ? <>{action(pinned ? 'Unpin' : 'Pin', onPin)}{thread.unread ? action('Mark read', () => onPatch({ unread: 0 })) : null}</> : <>
         {action(thread.muted ? 'Unmute' : 'Mute', () => onPatch({ muted: !thread.muted }))}
         {action(thread.snoozed_until ? 'Clear snooze' : 'Snooze 1 hour', toggleSnooze)}
@@ -113,6 +131,6 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
       </>}
       {action('Close', () => {})}
     </div>}
-    {isUnknownNumber(thread) && <div className="px-5 pb-2"><button type="button" onClick={onAddContact} className="text-xs font-medium" style={{ color: colors.moss }}>+ Add Contact</button></div>}
+    {isUnknownNumber(thread) && <div className="pl-4 pb-2"><button type="button" onClick={onAddContact} className="text-[15px] font-medium" style={{ color: colors.moss }}>+ Add Contact</button></div>}
   </div>
 }

@@ -119,14 +119,15 @@ const LIGHT_COLORS = {
   claySoft: '#F3E2CE',
   tagblue: '#3C5C89',
   tagblueSoft: '#DCE5F1',
-  neutral: '#5C6D63',
-  neutralSoft: '#E3E7E0',
-  line: '#D6DCD1',
+  neutral: '#8E8E93',
+  neutralSoft: '#F2F2F7',
+  line: '#C6C6C8',
   surface: '#FFFFFF',
-  surfaceAlt: '#EBEFE7',
-  bg: '#F7F9F5',
-  ink: '#1C2420',
-  inkSoft: '#5A665C',
+  surfaceAlt: '#F2F2F7',
+  bg: '#FFFFFF',
+  ink: '#000000',
+  inkSoft: '#8E8E93',
+  red: '#FF3B30',
 }
 
 const DARK_COLORS = {
@@ -136,14 +137,15 @@ const DARK_COLORS = {
   claySoft: '#31240F',
   tagblue: '#7FA1D4',
   tagblueSoft: '#1B2739',
-  neutral: '#9CA89D',
-  neutralSoft: '#212A22',
-  line: '#2C362D',
-  surface: '#181F19',
-  surfaceAlt: '#212A22',
-  bg: '#0F130F',
-  ink: '#E7ECE3',
-  inkSoft: '#9BA89C',
+  neutral: '#8E8E93',
+  neutralSoft: '#1C1C1E',
+  line: '#38383A',
+  surface: '#000000',
+  surfaceAlt: '#1C1C1E',
+  bg: '#000000',
+  ink: '#FFFFFF',
+  inkSoft: '#98989F',
+  red: '#FF453A',
 }
 
 type Palette = typeof LIGHT_COLORS
@@ -311,10 +313,10 @@ function applyAccent(base: Palette, mode: 'light' | 'dark', accent: AccentKey, c
 }
 
 function fraunces(extra = '') {
-  return `font-[family-name:var(--font-fraunces)] ${extra}`
+  return `font-[family-name:var(--font-public-sans)] font-semibold ${extra}`
 }
 function mono(extra = '') {
-  return `font-[family-name:var(--font-plex-mono)] ${extra}`
+  return `font-[family-name:var(--font-public-sans)] tabular-nums ${extra}`
 }
 
 // True on phones/tablets (primary pointer is a finger). There Enter should
@@ -347,6 +349,19 @@ function fmtTime(iso: string | null): string {
   const sameDay = d.toDateString() === now.toDateString()
   if (sameDay) return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+}
+
+// Arrival time shown on swipe, e.g. "3:42 PM".
+function fmtClock(iso: string): string {
+  const d = new Date(iso.replace(' ', 'T') + 'Z')
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+}
+// Centered day header in a thread, e.g. "Sat, Dec 6".
+function fmtDayLabel(iso: string): string {
+  const d = new Date(iso.replace(' ', 'T') + 'Z')
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
 }
 
 // Rough client-side estimate only (mirrors jobs/sms/broadcast_pacing.py's
@@ -482,6 +497,7 @@ export default function SmsApp() {
   const [scheduling, setScheduling] = useState(false)
   const [templates, setTemplates] = useState<Template[]>([])
   const [showTemplates, setShowTemplates] = useState(false)
+  const [composerMenuOpen, setComposerMenuOpen] = useState(false)
   const [sending, setSending] = useState(false)
   const [loading, setLoading] = useState(true)
   const [injectOpen, setInjectOpen] = useState(false)
@@ -1911,13 +1927,14 @@ export default function SmsApp() {
         <div className="flex flex-col flex-1 min-h-0">
           {/* Top controls + search stay pinned while the thread list scrolls behind them. */}
           <div className="sticky top-0 z-30" style={{ background: COLORS.bg }}>
-          <div className="flex items-center justify-between px-5 pt-6 pb-3">
+          <div className="px-4 pt-3 pb-2">
+            <h1 className="text-[34px] font-bold tracking-tight leading-tight mb-1" style={{ color: COLORS.ink }}>{showArchived ? 'Archived' : 'Messages'}</h1>
             <div className="flex items-center gap-2 w-full">
               {isDev && (
                 <button
                   onClick={() => setInjectOpen(true)}
                   className="text-xs px-2 py-1 rounded-md border"
-                  style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                  style={{ color: COLORS.moss }}
                 >
                   + test text
                 </button>
@@ -1925,11 +1942,8 @@ export default function SmsApp() {
               {batteryPct !== null && (
                 <div
                   aria-label={`Gateway phone battery ${batteryPct}%${batteryCharging ? ', charging' : ''}${gatewayOk === false ? ', unreachable' : ''}`}
-                  className="h-[45px] px-2 rounded-lg border flex items-center gap-1 text-xs font-medium"
-                  style={{
-                    borderColor: batteryPct < 20 || gatewayOk === false ? COLORS.clay : COLORS.line,
-                    color: batteryPct < 20 || gatewayOk === false ? COLORS.clay : COLORS.inkSoft,
-                  }}
+                  className="ml-auto h-9 px-1 flex items-center gap-1 text-[13px] font-medium tabular-nums"
+                  style={{ color: batteryPct < 20 || gatewayOk === false ? COLORS.red : COLORS.inkSoft }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="7" width="18" height="10" rx="2" />
@@ -1953,8 +1967,8 @@ export default function SmsApp() {
                 onClick={manualRefresh}
                 disabled={refreshing}
                 aria-label="Refresh messages"
-                className="w-[45px] h-[45px] rounded-lg border flex items-center justify-center disabled:opacity-50"
-                style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                className="w-9 h-9 rounded-full flex items-center justify-center disabled:opacity-50"
+                style={{ color: COLORS.moss }}
               >
                 <svg
                   width="24"
@@ -1976,8 +1990,8 @@ export default function SmsApp() {
                 <button
                   onClick={() => setShowPushInfo((s) => !s)}
                   aria-label="Notifications"
-                  className="w-[45px] h-[45px] rounded-lg border flex items-center justify-center"
-                  style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                  className="w-9 h-9 rounded-full flex items-center justify-center"
+                  style={{ color: COLORS.moss }}
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -2032,11 +2046,8 @@ export default function SmsApp() {
                   if (next) loadArchived().catch(() => {})
                 }}
                 aria-label="Show archived conversations"
-                className="w-[45px] h-[45px] rounded-lg border flex items-center justify-center"
-                style={{
-                  borderColor: showArchived ? COLORS.tagblue : COLORS.line,
-                  color: showArchived ? COLORS.tagblue : COLORS.inkSoft,
-                }}
+                className="w-9 h-9 rounded-full flex items-center justify-center"
+                style={{ background: showArchived ? COLORS.tagblueSoft : undefined, color: COLORS.moss }}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="4" width="18" height="5" rx="1" />
@@ -2047,8 +2058,8 @@ export default function SmsApp() {
               <button
                 onClick={() => setComposeOpen(true)}
                 aria-label="New message"
-                className="flex-1 h-[45px] rounded-lg border flex items-center justify-center"
-                style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                className="w-9 h-9 rounded-full flex items-center justify-center"
+                style={{ color: COLORS.moss }}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 5v14M5 12h14" />
@@ -2057,8 +2068,8 @@ export default function SmsApp() {
               <button
                 onClick={() => setView('settings')}
                 aria-label="Settings"
-                className="w-[45px] h-[45px] rounded-lg border flex items-center justify-center"
-                style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                className="w-9 h-9 rounded-full flex items-center justify-center"
+                style={{ color: COLORS.moss }}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="3" />
@@ -2070,15 +2081,15 @@ export default function SmsApp() {
 
           <div className="px-5 pb-3">
             <div
-              className="flex items-center gap-2 rounded-xl px-3 py-2"
+              className="flex items-center gap-2 rounded-[10px] px-2.5 py-1.5"
               style={{ background: COLORS.surfaceAlt }}
             >
-              <span style={{ color: COLORS.inkSoft }}>🔍</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" style={{ color: COLORS.inkSoft }} className="flex-none"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search"
-                className="bg-transparent outline-none flex-1 text-sm"
+                className="bg-transparent outline-none flex-1 text-[17px]"
                 style={{ color: COLORS.ink }}
               />
             </div>
@@ -2158,6 +2169,7 @@ export default function SmsApp() {
             )}
             {(showArchived ? archivedThreads : visibleThreads).map((t) => (
               <ThreadRow
+                dark={theme === 'dark'}
                 key={t.id}
                 thread={t}
                 pinned={pinnedIds.includes(t.id)}
@@ -2180,8 +2192,9 @@ export default function SmsApp() {
       {view === 'thread' && activeThread && (
         <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
           <div className="flex-none flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: COLORS.line }}>
-            <button onClick={() => setView('list')} style={{ color: COLORS.moss }} className="font-medium text-sm">
-              ← Messages
+            <button onClick={() => setView('list')} style={{ color: COLORS.moss }} className="flex items-center gap-0.5 text-[17px]" aria-label="Back to Messages">
+              <svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M11 2L2 11l9 9" /></svg>
+              Messages
             </button>
             <div className="flex-1 text-center">
               {editingGroupName ? (
@@ -2423,7 +2436,7 @@ export default function SmsApp() {
             <button
               onClick={() => patchThread(activeThread.id, { state: activeThread.state === 'archived' ? 'open' : 'archived' })}
               className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border"
-              style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+              style={{ color: COLORS.moss }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="4" width="18" height="5" rx="1" />
@@ -2657,6 +2670,9 @@ export default function SmsApp() {
             isGroup={activeThread.is_group}
             colors={COLORS}
             scrollRef={messagesScrollRef}
+            outgoingInk={theme === 'dark' ? '#000000' : '#FFFFFF'}
+            formatTime={fmtClock}
+            formatDay={fmtDayLabel}
             renderBody={(message) => (message.direction === 'in' && reactionEmoji(message.body)) || linkifyBody(message.body)}
             onImageLoad={scrollMessagesToBottom}
           />
@@ -2702,62 +2718,60 @@ export default function SmsApp() {
             </div>
           )}
 
-          <div className="border-t px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col gap-2" style={{ borderColor: COLORS.line }}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setShowTemplates((s) => !s)}
-                  className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border"
-                  style={{ borderColor: COLORS.tagblue, color: COLORS.tagblue }}
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="9 11 12 14 22 4" />
-                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                  </svg>
-                  Template
-                </button>
-                <button
-                  onClick={() => {
-                    if (editingScheduledId) {
-                      setEditingScheduledId(null)
-                      setScheduleAt('')
-                      updateCompose('')
-                    }
-                    setShowSchedule((s) => !s)
-                  }}
-                  aria-label="Schedule for later"
-                  className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border"
-                  style={{ borderColor: COLORS.tagblue, color: COLORS.tagblue }}
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 3" />
-                  </svg>
-                  Later
-                </button>
-                <label
-                  aria-label="Attach a photo"
-                  className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border cursor-pointer"
-                  style={{ borderColor: COLORS.tagblue, color: COLORS.tagblue }}
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="5" width="20" height="15" rx="2" />
-                    <circle cx="12" cy="12.5" r="3.5" />
-                    <path d="M8 5l1.5-2h5L16 5" />
-                  </svg>
-                  Image
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0]
-                      if (file) attachImage(file)
-                      e.target.value = ''
+          <div className="px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
+            <div className="relative flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setComposerMenuOpen((o) => !o)}
+                aria-label="Add photo, template, or schedule"
+                aria-expanded={composerMenuOpen}
+                className="w-9 h-9 rounded-full flex-none flex items-center justify-center"
+                style={{ background: COLORS.surfaceAlt, color: COLORS.moss }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              {composerMenuOpen && (
+                <div className="absolute bottom-11 left-0 z-20 w-52 rounded-2xl overflow-hidden shadow-lg text-[17px]" style={{ background: COLORS.surface, color: COLORS.moss }}>
+                  <label className="flex items-center w-full px-4 py-3 cursor-pointer" style={{ borderBottom: `0.5px solid ${COLORS.line}` }}>
+                    Photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        setComposerMenuOpen(false)
+                        if (file) attachImage(file)
+                        e.target.value = ''
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => { setComposerMenuOpen(false); setShowTemplates((s) => !s) }}
+                    className="flex items-center w-full px-4 py-3 text-left"
+                    style={{ borderBottom: `0.5px solid ${COLORS.line}` }}
+                  >
+                    Template
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setComposerMenuOpen(false)
+                      if (editingScheduledId) {
+                        setEditingScheduledId(null)
+                        setScheduleAt('')
+                        updateCompose('')
+                      }
+                      setShowSchedule((s) => !s)
                     }}
-                  />
-                </label>
-              </div>
+                    aria-label="Schedule for later"
+                    className="flex items-center w-full px-4 py-3 text-left"
+                  >
+                    Schedule
+                  </button>
+                </div>
+              )}
             </div>
             <TemplatePicker body={compose} open={showTemplates} templates={templates} colors={COLORS} onPick={applyTemplate} />
             {!editingScheduledId && <SchedulePresets
@@ -2814,17 +2828,17 @@ export default function SmsApp() {
                     if ((compose.trim() || attachedImage) && !sending) send()
                   }
                 }}
-                placeholder="Write your reply"
+                placeholder="Message"
                 rows={1}
-                className="flex-1 rounded-2xl border px-3.5 py-2 text-sm outline-none resize-none overflow-y-auto"
-                style={{ borderColor: compose ? COLORS.moss : COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
+                className="flex-1 rounded-[18px] px-3.5 py-[7px] text-[17px] leading-[1.3] outline-none resize-none overflow-y-auto"
+                style={{ border: `0.5px solid ${COLORS.line}`, background: COLORS.surfaceAlt, color: COLORS.ink, maxHeight: 132 }}
               />
               <button
                 onClick={fixSpelling}
                 disabled={!compose.trim() || spellchecking}
                 aria-label="Fix spelling"
-                className="w-[45px] h-[45px] rounded-full flex-none border flex items-center justify-center text-sm disabled:opacity-40"
-                style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                className="w-9 h-9 rounded-full flex-none flex items-center justify-center disabled:opacity-40"
+                style={{ color: COLORS.moss }}
               >
                 {spellchecking ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-spin">
@@ -2836,15 +2850,17 @@ export default function SmsApp() {
                   </svg>
                 )}
               </button>
-              <button
-                onClick={send}
-                disabled={(!compose.trim() && !attachedImage) || sending}
-                className="w-[45px] h-[45px] rounded-full flex-none text-white text-lg disabled:opacity-40"
-                style={{ background: COLORS.moss }}
-                aria-label="Send"
-              >
-                ↑
-              </button>
+              {(compose.trim() || attachedImage) && (
+                <button
+                  onClick={send}
+                  disabled={sending}
+                  className="w-9 h-9 rounded-full flex-none flex items-center justify-center text-white disabled:opacity-40"
+                  style={{ background: COLORS.moss }}
+                  aria-label="Send"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+                </button>
+              )}
             </div>
             <SegmentCounter body={compose} color={COLORS.inkSoft} />
           </div>
@@ -3276,7 +3292,7 @@ export default function SmsApp() {
                     <button
                       onClick={() => toggleRemoved(r.phone)}
                       className="text-xs font-medium px-2 py-0.5 rounded-full border"
-                      style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                      style={{ color: COLORS.moss }}
                     >
                       {removed ? 'Undo' : 'Remove'}
                     </button>
@@ -3448,8 +3464,9 @@ export default function SmsApp() {
       {view === 'settings' && (
         <div className="flex flex-col flex-1 min-h-0">
           <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: COLORS.line }}>
-            <button onClick={() => setView('list')} style={{ color: COLORS.moss }} className="font-medium text-sm">
-              ← Messages
+            <button onClick={() => setView('list')} style={{ color: COLORS.moss }} className="flex items-center gap-0.5 text-[17px]" aria-label="Back to Messages">
+              <svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M11 2L2 11l9 9" /></svg>
+              Messages
             </button>
             <h2 className={fraunces('flex-1 text-center text-sm font-semibold')}>Settings</h2>
             <div className="w-16" />
@@ -3466,7 +3483,7 @@ export default function SmsApp() {
                   <button
                     onClick={toggleTheme}
                     className="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full border"
-                    style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                    style={{ color: COLORS.moss }}
                   >
                     {theme === 'dark' ? (
                       <>
@@ -3992,7 +4009,7 @@ export default function SmsApp() {
                     aria-label={`Remove ${m.name} from this list`}
                     title="Remove from list"
                     className="text-xs px-2 py-1.5 rounded-lg border flex-none"
-                    style={{ borderColor: COLORS.line, color: COLORS.inkSoft }}
+                    style={{ color: COLORS.moss }}
                   >
                     Remove
                   </button>
