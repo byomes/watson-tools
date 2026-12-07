@@ -2719,6 +2719,48 @@ export default function SmsApp() {
           )}
 
           <div className="px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
+            <TemplatePicker body={compose} open={showTemplates} templates={templates} colors={COLORS} onPick={applyTemplate} />
+            {!editingScheduledId && showSchedule && <SchedulePresets
+              onSelect={(value) => { setScheduleAt(value); setShowSchedule(true) }}
+              onPickTime={() => { setScheduleAt(''); setShowSchedule(true) }}
+              colors={COLORS}
+            />}
+            {showSchedule && (
+              <div className="flex flex-col gap-2 rounded-lg border p-2" style={{ borderColor: COLORS.line }}>
+                <label className="text-xs" style={{ color: COLORS.inkSoft }}>
+                  {editingScheduledId ? 'Edit send time:' : 'Send this message at:'}
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="sms-schedule-time"
+                    type="datetime-local"
+                    value={scheduleAt}
+                    min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)}
+                    onChange={(e) => setScheduleAt(e.target.value)}
+                    className="flex-1 rounded-lg border px-2 py-1.5 text-sm"
+                    style={{ borderColor: COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
+                  />
+                  <button
+                    onClick={scheduleSend}
+                    disabled={!compose.trim() || !scheduleAt || scheduling}
+                    className="text-xs font-medium px-3 py-1.5 rounded-lg text-white disabled:opacity-40 flex-none"
+                    style={{ background: COLORS.moss }}
+                  >
+                    {editingScheduledId ? 'Save' : 'Schedule'}
+                  </button>
+                </div>
+              </div>
+            )}
+            {attachedImage && (
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={attachedImage.dataUrl} alt="Attached" className="w-14 h-14 rounded-lg object-cover" />
+                <button onClick={() => setAttachedImage(null)} className="text-xs" style={{ color: COLORS.inkSoft }}>
+                  Remove photo
+                </button>
+              </div>
+            )}
+            <div className="flex items-end gap-2">
             <div className="relative flex items-center gap-2">
               <button
                 type="button"
@@ -2773,48 +2815,6 @@ export default function SmsApp() {
                 </div>
               )}
             </div>
-            <TemplatePicker body={compose} open={showTemplates} templates={templates} colors={COLORS} onPick={applyTemplate} />
-            {!editingScheduledId && <SchedulePresets
-              onSelect={(value) => { setScheduleAt(value); setShowSchedule(true) }}
-              onPickTime={() => { setScheduleAt(''); setShowSchedule(true) }}
-              colors={COLORS}
-            />}
-            {showSchedule && (
-              <div className="flex flex-col gap-2 rounded-lg border p-2" style={{ borderColor: COLORS.line }}>
-                <label className="text-xs" style={{ color: COLORS.inkSoft }}>
-                  {editingScheduledId ? 'Edit send time:' : 'Send this message at:'}
-                </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    id="sms-schedule-time"
-                    type="datetime-local"
-                    value={scheduleAt}
-                    min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)}
-                    onChange={(e) => setScheduleAt(e.target.value)}
-                    className="flex-1 rounded-lg border px-2 py-1.5 text-sm"
-                    style={{ borderColor: COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
-                  />
-                  <button
-                    onClick={scheduleSend}
-                    disabled={!compose.trim() || !scheduleAt || scheduling}
-                    className="text-xs font-medium px-3 py-1.5 rounded-lg text-white disabled:opacity-40 flex-none"
-                    style={{ background: COLORS.moss }}
-                  >
-                    {editingScheduledId ? 'Save' : 'Schedule'}
-                  </button>
-                </div>
-              </div>
-            )}
-            {attachedImage && (
-              <div className="flex items-center gap-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={attachedImage.dataUrl} alt="Attached" className="w-14 h-14 rounded-lg object-cover" />
-                <button onClick={() => setAttachedImage(null)} className="text-xs" style={{ color: COLORS.inkSoft }}>
-                  Remove photo
-                </button>
-              </div>
-            )}
-            <div className="flex items-end gap-2">
               <textarea
                 ref={composeGrowRef}
                 value={compose}
