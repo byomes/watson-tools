@@ -65,9 +65,19 @@ type Context = {
   active_status?: string | null
   serving_teams?: { team_name: string; position: string | null }[]
   started_serving_date?: string | null
+  connect_card?: {
+    date: string
+    source: string
+    campus: string | null
+    questions_comments: string | null
+    next_steps: string | null
+    prayer_request: string | null
+    prayer_leadership_only: boolean
+    newer_than_last_attended: boolean | null
+  } | null
 }
 
-type View = 'list' | 'thread' | 'templates' | 'settings' | 'broadcast' | 'broadcastHistory' | 'contacts'
+type View ='list' | 'thread' | 'templates' | 'settings' | 'broadcast' | 'broadcastHistory' | 'contacts'
 
 type GroupFilter = { deacons?: string[]; teams?: string[]; roles?: string[]; campuses?: string[]; events?: number[]; events_not?: number[]; gender?: 'male' | 'female'; attendance?: { mode: 'attended' | 'not_attended'; weeks: number } }
 type SmsGroup = { id: number; name: string; filter: GroupFilter; active_only: boolean; manual_only: boolean; recipient_count: number }
@@ -98,6 +108,7 @@ const CONTEXT_FIELDS = [
   { key: 'birthdate_anniversary', label: 'Birthdate / Anniversary' },
   { key: 'serving', label: 'Serving status' },
   { key: 'active_status', label: 'Active/inactive status' },
+  { key: 'connect_card', label: 'Latest connect card' },
 ] as const
 type ContextFieldKey = (typeof CONTEXT_FIELDS)[number]['key']
 
@@ -427,6 +438,25 @@ function buildContextEntries(context: Context, fields: Record<ContextFieldKey, b
       value: context.household.map((h) => (h.household_role ? `${h.name} (${h.household_role})` : h.name)).join(', '),
       full: true,
     })
+  }
+  if (fields.connect_card && context.connect_card) {
+    const card = context.connect_card
+    const when = new Date(`${card.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    const lines = [
+      `${when} (${card.source}${card.campus ? `, ${card.campus}` : ''})${
+        card.newer_than_last_attended === true
+          ? ', after last attendance'
+          : card.newer_than_last_attended === false
+            ? ', before last attendance'
+            : ''
+      }`,
+    ]
+    if (card.prayer_request) {
+      lines.push(`Prayer${card.prayer_leadership_only ? ' (leadership only)' : ''}: ${card.prayer_request}`)
+    }
+    if (card.questions_comments) lines.push(`Question or comment: ${card.questions_comments}`)
+    if (card.next_steps) lines.push(`Next step: ${card.next_steps}`)
+    entries.push({ key: 'connect_card', label: 'Latest connect card', value: lines.join('\n'), full: true })
   }
   if (fields.serving && (context.serving_teams?.length || context.started_serving_date)) {
     const teams = context.serving_teams?.length
@@ -2516,7 +2546,7 @@ export default function SmsApp() {
                       >
                         {entry.label}
                       </div>
-                      <div style={{ color: COLORS.ink }}>{entry.value}</div>
+                      <div className="whitespace-pre-line" style={{ color: COLORS.ink }}>{entry.value}</div>
                     </div>
                   ))}
                 </div>
