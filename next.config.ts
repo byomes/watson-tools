@@ -120,6 +120,25 @@ const nextConfig: NextConfig = {
         source: "/m/task/:path+",
         destination: "https://watson.tail0243ff.ts.net:8443/m/task/:path*",
       },
+      // Emily's and Khaela's task apps (family, same app as /m/task, own
+      // database, cookie and home-screen name). Funnel paths on :8443 keep
+      // the /e/task and /k/task prefix (the app's basePath), so no stripping.
+      {
+        source: "/e/task",
+        destination: "https://watson.tail0243ff.ts.net:8443/e/task",
+      },
+      {
+        source: "/e/task/:path+",
+        destination: "https://watson.tail0243ff.ts.net:8443/e/task/:path*",
+      },
+      {
+        source: "/k/task",
+        destination: "https://watson.tail0243ff.ts.net:8443/k/task",
+      },
+      {
+        source: "/k/task/:path+",
+        destination: "https://watson.tail0243ff.ts.net:8443/k/task/:path*",
+      },
       // curator (book-tracking app for Mel + daughters) — same pattern as
       // hamprep/micah-tasks above: own Vercel project/SQLite-via-Watson
       // backend, basePath "/curator", exact-match entry to avoid the
