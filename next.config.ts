@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     // 2026-11-12: Watson chat (tailnet only). /chat is the shortcut; /watson kept for old links.
     const chat = { source: "/chat", destination: "https://watson.tail0243ff.ts.net:10000/watson", permanent: false };
     const watson = { source: "/watson", destination: "https://watson.tail0243ff.ts.net:10000/watson", permanent: false };
+    // 2026-12-07: family helper parent console (tailnet only; no PIN, so redirect, never rewrite/proxy).
+    const parent = { source: "/parent", destination: "http://100.117.237.96:10072/", permanent: false };
     // 2026-11-19: /news keeps its sub-path and query so /news/breaking?id=3 opens that page (Telegram alerts use it).
     const news = [
       { source: "/news", destination: "/private-forward.html?app=news", permanent: false },
@@ -49,7 +51,7 @@ const nextConfig: NextConfig = {
       ...catTo(["/cat/bday"], "/dates/"),
       ...catTo(["/cat/event-duplicates"], "/events/duplicates"),
     ];
-    return [connectCard, ...catToNine, sandbox, lms, chat, watson, ...news, ...PRIVATE_PATHS.flatMap((p) => {
+    return [connectCard, ...catToNine, sandbox, lms, parent, chat, watson, ...news, ...PRIVATE_PATHS.flatMap((p) => {
       const app = p.slice(1);
       return [
         { source: p, destination: `/private-forward.html?app=${app}`, permanent: false },
