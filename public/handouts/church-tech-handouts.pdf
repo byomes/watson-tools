@@ -1,0 +1,1727 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Church Tech 101 \053 Livestreaming 101 \050English y Espa\361ol\051)
+/Author (Dr\056 Bill Yomes)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 4
+/Kids [ 4 0 R 17 0 R 26 0 R 34 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/Outlines 14 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F1-0 5 0 R
+/F1-1 6 0 R
+/F2 7 0 R
+/F3 8 0 R
+/F4 9 0 R
+/F5 10 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Contents 11 0 R
+/Parent 2 0 R
+/Annots [ 15 0 R 16 0 R ]
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Times-Italic
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F5
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+[ 12 0 R 13 0 R ]
+endobj
+12 0 obj
+<<
+/Length 18130
+>>
+stream
+q
+q
+0.975 0.0 0.0 0.975 7.65 19.8 cm
+0.0 0.0 612 792 re
+W
+n
+q
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.231373 0.184314 0.164706 rg
+BT
+/F2 36 Tf
+43.2 TL
+ET
+BT
+1 0 0 1 172.998 734 Tm
+(Church Tech 101) Tj
+T*
+ET
+BT
+/F3 13 Tf
+15.6 TL
+ET
+0.478431 0.415686 0.372549 rg
+BT
+1 0 0 1 62.9845 713 Tm
+(Tech is part of worship\056 Five roles\054 one purpose\072 Help people worship and hear God\222s Word\056) Tj
+T*
+ET
+BT
+/F2 11.5 Tf
+13.8 TL
+ET
+0 0 0 rg
+BT
+1 0 0 1 161.9395 696 Tm
+T*
+ET
+0.890196 0.839216 0.776471 RG
+0.9 w
+n
+60 682 m
+252 682 l
+S
+n
+552 682 m
+360 682 l
+S
+0.760784 0.384314 0.101961 rg
+n
+270.2 682 m
+270.2 684.3196 268.3196 686.2 266 686.2 c
+263.6804 686.2 261.8 684.3196 261.8 682 c
+261.8 679.6804 263.6804 677.8 266 677.8 c
+268.3196 677.8 270.2 679.6804 270.2 682 c
+f*
+0.247059 0.560784 0.388235 rg
+n
+290.2 682 m
+290.2 684.3196 288.3196 686.2 286 686.2 c
+283.6804 686.2 281.8 684.3196 281.8 682 c
+281.8 679.6804 283.6804 677.8 286 677.8 c
+288.3196 677.8 290.2 679.6804 290.2 682 c
+f*
+0.831373 0.603922 0.117647 rg
+n
+310.2 682 m
+310.2 684.3196 308.3196 686.2 306 686.2 c
+303.6804 686.2 301.8 684.3196 301.8 682 c
+301.8 679.6804 303.6804 677.8 306 677.8 c
+308.3196 677.8 310.2 679.6804 310.2 682 c
+f*
+0.419608 0.356863 0.709804 rg
+n
+330.2 682 m
+330.2 684.3196 328.3196 686.2 326 686.2 c
+323.6804 686.2 321.8 684.3196 321.8 682 c
+321.8 679.6804 323.6804 677.8 326 677.8 c
+328.3196 677.8 330.2 679.6804 330.2 682 c
+f*
+0.760784 0.231373 0.231373 rg
+n
+350.2 682 m
+350.2 684.3196 348.3196 686.2 346 686.2 c
+343.6804 686.2 341.8 684.3196 341.8 682 c
+341.8 679.6804 343.6804 677.8 346 677.8 c
+348.3196 677.8 350.2 679.6804 350.2 682 c
+f*
+0.976078 0.938431 0.910196 rg
+n
+40 544.1765 m
+572 544.1765 l
+577.528 544.1765 582 548.6485 582 554.1765 c
+582 654 l
+582 659.528 577.528 664 572 664 c
+40 664 l
+34.472 664 30 659.528 30 654 c
+30 554.1765 l
+30 548.6485 34.472 544.1765 40 544.1765 c
+h
+f*
+0.760784 0.384314 0.101961 rg
+n
+33 544.1765 m
+33 544.1765 l
+34.6584 544.1765 36 545.5181 36 547.1765 c
+36 661 l
+36 662.6584 34.6584 664 33 664 c
+33 664 l
+31.3416 664 30 662.6584 30 661 c
+30 547.1765 l
+30 545.5181 31.3416 544.1765 33 544.1765 c
+h
+f*
+0.760784 0.384314 0.101961 rg
+n
+147 626.2382 m
+147 636.1794 138.9411 644.2382 129 644.2382 c
+119.0589 644.2382 111 636.1794 111 626.2382 c
+111 616.2971 119.0589 608.2382 129 608.2382 c
+138.9411 608.2382 147 616.2971 147 626.2382 c
+f*
+0.904314 0.753725 0.640784 RG
+2 w
+n
+150 626.2382 m
+150 637.8362 140.598 647.2382 129 647.2382 c
+117.402 647.2382 108 637.8362 108 626.2382 c
+108 614.6403 117.402 605.2382 129 605.2382 c
+140.598 605.2382 150 614.6403 150 626.2382 c
+S
+q
+0.76 0 0 0.76 129 626.2382 cm
+1 1 1 RG
+1 1 1 rg
+1.8 w
+1 J
+n
+-8 -11 m
+-8 11 l
+S
+n
+-10.5 2.5 m
+-5.5 2.5 l
+-4.6708 2.5 -4 3.1708 -4 4 c
+-4 6 l
+-4 6.8292 -4.6708 7.5 -5.5 7.5 c
+-10.5 7.5 l
+-11.3292 7.5 -12 6.8292 -12 6 c
+-12 4 l
+-12 3.1708 -11.3292 2.5 -10.5 2.5 c
+h
+f*
+n
+0 -11 m
+0 11 l
+S
+n
+-2.5 -6.5 m
+2.5 -6.5 l
+3.3292 -6.5 4 -5.8292 4 -5 c
+4 -3 l
+4 -2.1708 3.3292 -1.5 2.5 -1.5 c
+-2.5 -1.5 l
+-3.3292 -1.5 -4 -2.1708 -4 -3 c
+-4 -5 l
+-4 -5.8292 -3.3292 -6.5 -2.5 -6.5 c
+h
+f*
+n
+8 -11 m
+8 11 l
+S
+n
+5.5 -0.5 m
+10.5 -0.5 l
+11.3292 -0.5 12 0.1708 12 1 c
+12 3 l
+12 3.8292 11.3292 4.5 10.5 4.5 c
+5.5 4.5 l
+4.6708 4.5 4 3.8292 4 3 c
+4 1 l
+4 0.1708 4.6708 -0.5 5.5 -0.5 c
+h
+f*
+Q
+q
+1 0 0 1 44 584.7382 cm
+q
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 0 2 Tm
+/F2 13.5 Tf
+15.5 TL
+18.607 0 Td
+(Live Sound Technician) Tj
+T*
+-18.607 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 44 559.9382 cm
+q
+BT
+1 0 0 1 0 13.2 Tm
+20.7376 0 Td
+11.4 TL
+/F3 9.6 Tf
+0.478431 0.415686 0.372549 rg
+(Big idea\072 Mix the stage sound for) Tj
+T*
+19.8672 0 Td
+(the people in the room\056) Tj
+T*
+-40.6048 0 Td
+ET
+Q
+Q
+0.868431 0.661373 0.506078 RG
+1.4 w
+n
+222 650 m
+222 558.1765 l
+S
+q
+1 0 0 1 234 631.2882 cm
+q
+BT
+1 0 0 1 10 13 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.384314 0.101961 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(If the congregation can\222t be heard\054 it\222s a concert\054 not worship\056 Stay in the range) Tj
+T*
+10 0 Td
+(leadership sets\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 234 618.1882 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.384314 0.101961 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Not set\055it\055and\055forget\055it\072 remix for every song and every leader\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 582.8882 cm
+q
+BT
+1 0 0 1 10 24.1 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.384314 0.101961 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Build the mix in layers around the lead vocal\072 low \050kick\054 bass\051\054 middle \050acoustic) Tj
+T*
+10 0 Td
+(guitars\054 piano\054 male voices\051\054 high \050upper electric guitar and piano\054 female) Tj
+T*
+(voices\051\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 234 569.7882 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.384314 0.101961 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Keep every mic out of the path of the speakers to prevent feedback\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 556.6882 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.384314 0.101961 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(You\222re playing an instrument\056 The mix shapes how people worship\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+0.924706 0.956078 0.938824 rg
+n
+40 421.6324 m
+572 421.6324 l
+577.528 421.6324 582 426.1044 582 431.6324 c
+582 527.1765 l
+582 532.7045 577.528 537.1765 572 537.1765 c
+40 537.1765 l
+34.472 537.1765 30 532.7045 30 527.1765 c
+30 431.6324 l
+30 426.1044 34.472 421.6324 40 421.6324 c
+h
+f*
+0.247059 0.560784 0.388235 rg
+n
+33 421.6324 m
+33 421.6324 l
+34.6584 421.6324 36 422.974 36 424.6324 c
+36 534.1765 l
+36 535.8349 34.6584 537.1765 33 537.1765 c
+33 537.1765 l
+31.3416 537.1765 30 535.8349 30 534.1765 c
+30 424.6324 l
+30 422.974 31.3416 421.6324 33 421.6324 c
+h
+f*
+0.247059 0.560784 0.388235 rg
+n
+147 507.2544 m
+147 517.1955 138.9411 525.2544 129 525.2544 c
+119.0589 525.2544 111 517.1955 111 507.2544 c
+111 497.3133 119.0589 489.2544 129 489.2544 c
+138.9411 489.2544 147 497.3133 147 507.2544 c
+f*
+0.698824 0.824314 0.755294 RG
+2 w
+n
+150 507.2544 m
+150 518.8524 140.598 528.2544 129 528.2544 c
+117.402 528.2544 108 518.8524 108 507.2544 c
+108 495.6564 117.402 486.2544 129 486.2544 c
+140.598 486.2544 150 495.6564 150 507.2544 c
+S
+q
+0.76 0 0 0.76 129 507.7544 cm
+1 1 1 RG
+1 1 1 rg
+1.8 w
+1 J
+n
+-9.5 -8 m
+9.5 -8 l
+10.882 -8 12 -6.882 12 -5.5 c
+12 6.5 l
+12 7.882 10.882 9 9.5 9 c
+-9.5 9 l
+-10.882 9 -12 7.882 -12 6.5 c
+-12 -5.5 l
+-12 -6.882 -10.882 -8 -9.5 -8 c
+h
+S
+n
+-7 3 m
+7 3 l
+S
+n
+-7 -1 m
+7 -1 l
+S
+n
+-4 -5 m
+4 -5 l
+S
+n
+0 -8 m
+0 -12 l
+S
+n
+-5 -12 m
+5 -12 l
+S
+Q
+q
+1 0 0 1 44 465.7544 cm
+q
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 0 2 Tm
+/F2 13.5 Tf
+15.5 TL
+36.82525 0 Td
+(Screen Operator) Tj
+T*
+-36.82525 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 44 429.5544 cm
+q
+BT
+1 0 0 1 0 24.6 Tm
+20.7376 0 Td
+11.4 TL
+/F3 9.6 Tf
+0.478431 0.415686 0.372549 rg
+(Big idea\072 Carry the congregation) Tj
+T*
+-2.5344 0 Td
+(through the service with lyrics and) Tj
+T*
+2.1312 0 Td
+(scripture\054 in the room and online\056) Tj
+T*
+-20.3344 0 Td
+ET
+Q
+Q
+0.585882 0.758431 0.663529 RG
+1.4 w
+n
+222 523.1765 m
+222 435.6324 l
+S
+q
+1 0 0 1 234 494.5044 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.247059 0.560784 0.388235 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Do as little as possible\056 Keep it simple\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 481.4044 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.247059 0.560784 0.388235 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Change slides a second or two early\054 so people can read\054 then sing\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 468.3044 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.247059 0.560784 0.388235 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(In a musical break\054 hold the words until just before they\222re needed\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 455.2044 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.247059 0.560784 0.388235 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Keep learning your presentation software\056 Updates change menus\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+0.983137 0.960392 0.911765 rg
+n
+40 299.0882 m
+572 299.0882 l
+577.528 299.0882 582 303.5602 582 309.0882 c
+582 404.6324 l
+582 410.1604 577.528 414.6324 572 414.6324 c
+40 414.6324 l
+34.472 414.6324 30 410.1604 30 404.6324 c
+30 309.0882 l
+30 303.5602 34.472 299.0882 40 299.0882 c
+h
+f*
+0.831373 0.603922 0.117647 rg
+n
+33 299.0882 m
+33 299.0882 l
+34.6584 299.0882 36 300.4298 36 302.0882 c
+36 411.6324 l
+36 413.2908 34.6584 414.6324 33 414.6324 c
+33 414.6324 l
+31.3416 414.6324 30 413.2908 30 411.6324 c
+30 302.0882 l
+30 300.4298 31.3416 299.0882 33 299.0882 c
+h
+f*
+0.831373 0.603922 0.117647 rg
+n
+147 384.7103 m
+147 394.6514 138.9411 402.7103 129 402.7103 c
+119.0589 402.7103 111 394.6514 111 384.7103 c
+111 374.7692 119.0589 366.7103 129 366.7103 c
+138.9411 366.7103 147 374.7692 147 384.7103 c
+f*
+0.932549 0.841569 0.647059 RG
+2 w
+n
+150 384.7103 m
+150 396.3083 140.598 405.7103 129 405.7103 c
+117.402 405.7103 108 396.3083 108 384.7103 c
+108 373.1123 117.402 363.7103 129 363.7103 c
+140.598 363.7103 150 373.1123 150 384.7103 c
+S
+q
+0.76 0 0 0.76 129 384.2103 cm
+1 1 1 RG
+1 1 1 rg
+1.8 w
+1 J
+n
+-9 -7 m
+9 -7 l
+10.6584 -7 12 -5.6584 12 -4 c
+12 5 l
+12 6.6584 10.6584 8 9 8 c
+-9 8 l
+-10.6584 8 -12 6.6584 -12 5 c
+-12 -4 l
+-12 -5.6584 -10.6584 -7 -9 -7 c
+h
+S
+n
+-6 8 8 3 re
+f*
+n
+4.6 0 m
+4.6 2.54051 2.54051 4.6 0 4.6 c
+-2.54051 4.6 -4.6 2.54051 -4.6 0 c
+-4.6 -2.54051 -2.54051 -4.6 0 -4.6 c
+2.54051 -4.6 4.6 -2.54051 4.6 0 c
+S
+n
+1.4 0 m
+1.4 0.773199 0.773199 1.4 0 1.4 c
+-0.773199 1.4 -1.4 0.773199 -1.4 0 c
+-1.4 -0.773199 -0.773199 -1.4 0 -1.4 c
+0.773199 -1.4 1.4 -0.773199 1.4 0 c
+f*
+Q
+q
+1 0 0 1 44 343.2103 cm
+q
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 0 2 Tm
+/F2 13.5 Tf
+15.5 TL
+33.079 0 Td
+(Camera Operator) Tj
+T*
+-33.079 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 44 307.0103 cm
+q
+BT
+1 0 0 1 0 24.6 Tm
+20.8672 0 Td
+11.4 TL
+/F3 9.6 Tf
+0.478431 0.415686 0.372549 rg
+(Big idea\072 Choose what the online) Tj
+T*
+-2.7888 0 Td
+(audience sees\056 Out of frame means) Tj
+T*
+26.784 0 Td
+(out of sight for them\056) Tj
+T*
+-44.8624 0 Td
+ET
+Q
+Q
+0.907255 0.782157 0.514706 RG
+1.4 w
+n
+222 400.6324 m
+222 313.0882 l
+S
+q
+1 0 0 1 234 371.9603 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.831373 0.603922 0.117647 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Move smoothly\056 No jerky moves\054 gentle transitions\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 358.8603 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.831373 0.603922 0.117647 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Focus on what accentuates worship\054 never what distracts\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 345.7603 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.831373 0.603922 0.117647 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Know who sings which part\054 and be on the singer who is singing\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 332.6603 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.831373 0.603922 0.117647 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Online viewers can\222t choose where to look\056 You choose for them\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+0.941961 0.935686 0.97098 rg
+n
+40 176.5441 m
+572 176.5441 l
+577.528 176.5441 582 181.0161 582 186.5441 c
+582 282.0882 l
+582 287.6162 577.528 292.0882 572 292.0882 c
+40 292.0882 l
+34.472 292.0882 30 287.6162 30 282.0882 c
+30 186.5441 l
+30 181.0161 34.472 176.5441 40 176.5441 c
+h
+f*
+0.419608 0.356863 0.709804 rg
+n
+33 176.5441 m
+33 176.5441 l
+34.6584 176.5441 36 177.8857 36 179.5441 c
+36 289.0882 l
+36 290.7466 34.6584 292.0882 33 292.0882 c
+33 292.0882 l
+31.3416 292.0882 30 290.7466 30 289.0882 c
+30 179.5441 l
+30 177.8857 31.3416 176.5441 33 176.5441 c
+h
+f*
+0.419608 0.356863 0.709804 rg
+n
+147 262.1662 m
+147 272.1073 138.9411 280.1662 129 280.1662 c
+119.0589 280.1662 111 272.1073 111 262.1662 c
+111 252.2251 119.0589 244.1662 129 244.1662 c
+138.9411 244.1662 147 252.2251 147 262.1662 c
+f*
+0.767843 0.742745 0.883922 RG
+2 w
+n
+150 262.1662 m
+150 273.7642 140.598 283.1662 129 283.1662 c
+117.402 283.1662 108 273.7642 108 262.1662 c
+108 250.5682 117.402 241.1662 129 241.1662 c
+140.598 241.1662 150 250.5682 150 262.1662 c
+S
+q
+0.76 0 0 0.76 129 262.6662 cm
+1 1 1 RG
+1 1 1 rg
+1.9 w
+1 J
+n
+10 -1 m
+10 4.522847 5.522847 9 0 9 c
+-5.522847 9 -10 4.522847 -10 -1 c
+S
+n
+-11 -10 m
+-9 -10 l
+-7.8944 -10 -7 -9.1056 -7 -8 c
+-7 -1 l
+-7 0.1056 -7.8944 1 -9 1 c
+-11 1 l
+-12.1056 1 -13 0.1056 -13 -1 c
+-13 -8 l
+-13 -9.1056 -12.1056 -10 -11 -10 c
+h
+f*
+n
+9 -10 m
+11 -10 l
+12.1056 -10 13 -9.1056 13 -8 c
+13 -1 l
+13 0.1056 12.1056 1 11 1 c
+9 1 l
+7.8944 1 7 0.1056 7 -1 c
+7 -8 l
+7 -9.1056 7.8944 -10 9 -10 c
+h
+f*
+Q
+q
+1 0 0 1 44 220.6662 cm
+q
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 0 2 Tm
+/F2 13.5 Tf
+15.5 TL
+1.36075 0 Td
+(Streaming Sound Technician) Tj
+T*
+-1.36075 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 44 184.4662 cm
+q
+BT
+1 0 0 1 0 24.6 Tm
+20.7376 0 Td
+11.4 TL
+/F3 9.6 Tf
+0.478431 0.415686 0.372549 rg
+(Big idea\072 Mix the stage sound for) Tj
+T*
+-3.1968 0 Td
+(the online audience\054 who hear only) Tj
+T*
+38.7936 0 Td
+(what you send\056) Tj
+T*
+-56.3344 0 Td
+ET
+Q
+Q
+0.680784 0.646275 0.840392 RG
+1.4 w
+n
+222 278.0882 m
+222 190.5441 l
+S
+q
+1 0 0 1 234 255.9662 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.419608 0.356863 0.709804 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(No tech\054 no sound\072 online viewers have none of the room\222s natural sound\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 242.8662 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.419608 0.356863 0.709804 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Hear past the live sound in the room\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 229.7662 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.419608 0.356863 0.709804 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(You are the ears\054 as the camera operator is the eyes\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 216.6662 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.419608 0.356863 0.709804 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(A stream is less forgiving\056 Nothing softens a flaw\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 203.5662 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.419608 0.356863 0.709804 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Add room sound so it feels like church\054 not a studio or a can\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+0.976078 0.923137 0.923137 rg
+n
+40 54 m
+572 54 l
+577.528 54 582 58.472 582 64 c
+582 159.5441 l
+582 165.0721 577.528 169.5441 572 169.5441 c
+40 169.5441 l
+34.472 169.5441 30 165.0721 30 159.5441 c
+30 64 l
+30 58.472 34.472 54 40 54 c
+h
+f*
+0.760784 0.231373 0.231373 rg
+n
+33 54 m
+33 54 l
+34.6584 54 36 55.3416 36 57 c
+36 166.5441 l
+36 168.2025 34.6584 169.5441 33 169.5441 c
+33 169.5441 l
+31.3416 169.5441 30 168.2025 30 166.5441 c
+30 57 l
+30 55.3416 31.3416 54 33 54 c
+h
+f*
+0.760784 0.231373 0.231373 rg
+n
+147 139.6221 m
+147 149.5632 138.9411 157.6221 129 157.6221 c
+119.0589 157.6221 111 149.5632 111 139.6221 c
+111 129.6809 119.0589 121.6221 129 121.6221 c
+138.9411 121.6221 147 129.6809 147 139.6221 c
+f*
+0.904314 0.692549 0.692549 RG
+2 w
+n
+150 139.6221 m
+150 151.22 140.598 160.6221 129 160.6221 c
+117.402 160.6221 108 151.22 108 139.6221 c
+108 128.0241 117.402 118.6221 129 118.6221 c
+140.598 118.6221 150 128.0241 150 139.6221 c
+S
+q
+0.76 0 0 0.76 129 139.6221 cm
+1 1 1 RG
+1 1 1 rg
+1.8 w
+1 J
+1 j
+n
+-6.5 -12 m
+6.5 -12 l
+7.882 -12 9 -10.882 9 -9.5 c
+9 7.5 l
+9 8.882 7.882 10 6.5 10 c
+-6.5 10 l
+-7.882 10 -9 8.882 -9 7.5 c
+-9 -9.5 l
+-9 -10.882 -7.882 -12 -6.5 -12 c
+h
+S
+n
+-2.5 8 m
+2.5 8 l
+3.3292 8 4 8.6708 4 9.5 c
+4 11.5 l
+4 12.3292 3.3292 13 2.5 13 c
+-2.5 13 l
+-3.3292 13 -4 12.3292 -4 11.5 c
+-4 9.5 l
+-4 8.6708 -3.3292 8 -2.5 8 c
+h
+f*
+n
+-5 -1 m
+-1.5 -5 l
+5 3 l
+S
+Q
+q
+1 0 0 1 44 98.12206 cm
+q
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 0 2 Tm
+/F2 13.5 Tf
+15.5 TL
+26.70025 0 Td
+(Production Director) Tj
+T*
+-26.70025 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 44 61.92206 cm
+q
+BT
+1 0 0 1 0 24.6 Tm
+23.8096 0 Td
+11.4 TL
+/F3 9.6 Tf
+0.478431 0.415686 0.372549 rg
+(Big idea\072 Oversee the quality of) Tj
+T*
+1.7328 0 Td
+(technical delivery for the room) Tj
+T*
+15.9984 0 Td
+(and the online service\056) Tj
+T*
+-41.5408 0 Td
+ET
+Q
+Q
+0.868431 0.577255 0.577255 RG
+1.4 w
+n
+222 155.5441 m
+222 68 l
+S
+q
+1 0 0 1 234 144.5221 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.231373 0.231373 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Worship involves tech\054 so tech is part of worship\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 120.3221 cm
+q
+BT
+1 0 0 1 10 13 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.231373 0.231373 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Not a TV show or a concert\072 you\222re leading people to worship Him and learn from) Tj
+T*
+10 0 Td
+(His Word\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 234 107.2221 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.231373 0.231373 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(You produce two things\072 a live service in the room and a TV show online\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 234 83.02206 cm
+q
+BT
+1 0 0 1 10 13 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.231373 0.231373 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Tell the streaming tech when each person will speak\056 A dead mic means silence) Tj
+T*
+10 0 Td
+(online\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 234 69.92206 cm
+q
+BT
+1 0 0 1 10 1.9 Tm
+-10 0 Td
+11.1 TL
+/F4 9.2 Tf
+0.760784 0.231373 0.231373 rg
+<7f> Tj
+/F1 9.2 Tf
+0.231373 0.184314 0.164706 rg
+( ) Tj
+( ) Tj
+(Make sure cameras know how the service will flow\056) Tj
+T*
+10 0 Td
+ET
+Q
+Q
+BT
+/F3 9.5 Tf
+11.4 TL
+ET
+0.478431 0.415686 0.372549 rg
+BT
+1 0 0 1 176.691 30 Tm
+(\223Let all things be done decently and in order\056\224 1 Corinthians 14\07240) Tj
+T*
+ET
+BT
+/F5 9 Tf
+10.8 TL
+ET
+0.231373 0.184314 0.164706 rg
+Q
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+q
+40.17597 0 0 46 60 726 cm
+Q
+Q
+Q
+
+Q
+
+endstream
+endobj
+13 0 obj
+<<
+/Length 332
+>>
+stream
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-1 12 Tf
+14.4 TL
+ET
+BT
+/F1-1 10 Tf
+12 TL
+ET
+0.231373 0.184314 0.164706 rg
+BT
+1 0 0 1 104.89 16 Tm
+<437265617465642062792044722e2042696c6c20596f6d657320207f202077696c6c69616d636b796f6d65732e636f6d20207f20205175657374696f6e733f2062696c6c4077696c6c69616d636b796f6d65732e636f6d> Tj
+T*
+ET
+Q
+
+endstream
+endobj
+14 0 obj
+<<
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 234.54 13 325.65 26 ]
+/Subtype /Link
+/Type /Annot
+/P 4 0 R
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072bill\100williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 393.63 13 507.11 26 ]
+/Subtype /Link
+/Type /Annot
+/P 4 0 R
+>>
+endobj
+17 0 obj
+<<
+/Contents 18 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font 19 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+/Annots [ 24 0 R 25 0 R ]
+>>
+endobj
+18 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 4559
+>>
+stream
+GatlTgQpU&nQfLQa#:>-iXYf29cQ6/:R]aW\&l`PIaN1M9/.`17BJNGpRM[WJ8=OUNg4F6!JhU%Ad3;W)(B=q=42$!(#mt@nb6*_80onG$>Ct7/q4Qg0,Ko%;L9uF)2sjc>%`6M`;\SE:mB<:;2hYW7"K=qWCs->$T,POLKj;8+#b:QnZ_I_gWf/WOL>"e\GTW;IRPb)O%Y;O8F(j@Q1i@hAm.b6WJNW>\W9g,R``-0GZiK^YD1fF\Ckt@2a.nmXqNb'qjV$\Sr4]%r^P[b_bK$FeNp9lD("b+rOC_>Lt1osXLm"hHp:lN;+ci-f3s/7PtZL*".R)2&k=Mm-]uO,U@H+r>&4KNF_)J.6jV:7(]j=32=89Vb1=ire>4Ke7i5pH$Nt9uZ^f+CXX"h3[#7Tq]!u:>*r0IcDnfKRDc&C"nP54:&r\Yd`c`M&9B,X=$X#@H%_D[ls*faJ/44!f1;IcOcnCh;"GNM5@d0hDOG2lb![%S1O+='>4P^C`pFp+!5egEu-d-5l18;[f7'^Hef3(ja-be<RH>rt5RS&KL%:`TDAJMiaap81E6\)<@ll:M+phY%46Wd*J?lm.!H8M>3"/JC\]9j,TE=-Hr->X"4?#0[%]sq2BI)=9_rM.1N4^+NFg1`(-%V5)_<nhN,.SWnD26`Lk:*pno+HWQP+O.>e:pN8b.gF?OAYZ!-armH&i\7T!+]*r1NM'g5)$*Epk`Ebqo$F4e'11^A$(E4rT.jHqN.O2idt;s?n.&k`Xf@\_((7!j>!^5nSKZK^%F0q]&sn?FG!Si`L6EZ0Ms8DQKM7+LpC-V5bKL&C's/8<=_P#DB](QCk\)G"dD</X%L&:.=V#]&I+$r>g5cBa2rIPsrVV#kMIA.jL>1PWbU\<qWrlH73b;F;f1i1Q>EMrE=qO'B.("*LMKJ6['rf2b.oN)1OjkQA'/UTGKE1.$FNB=pGoXhX'11^A#qI2TT5o@Yd3X+'#k[$W[0$4-\04@n*IouG*rIeX*W.u`M6d;P#5K8DHLudYd;k\hA:0aZ.J<n`<L.pp`7JNfTK\aR(#5Cu.MNlXJ.bXaA_>kp*kM<T&==5j/QmbS9sb1XP(J[rZUG^27uK'DP:aZ$Kd3<%Bp,-bi/@Z9-TYcMR61uF,'##ZT!/JEo;"hE0`+R8N::pE?n1?!PobM_R%=U&p#ki*@Y:q%2SP\+/L)tW9*Ven->,.@nOO-/E3Zb.3R1##p5))?0o\+/@B8,5b%bBg8PgFJlN6,V!BKpgkQiZK,rbrQ=Ki>,OT`J)YC%!%Zt/EtosE&#,9Pqh]e;6B"/-ts3W*0)q[]1)S&N-4l0fD=l=d'u:"bjffhQC#+W"'<gSpHlX.p0fCU.nI)$(/o7`0m>'6tS+7DMUpOT$;g+`L(TN+U+,J27HmZJ%%k6<o4tCUJi/#KO`^6r6P^GD)(?Go=Fg3hGR]nh`Hr89E34?rt3*74B(k^@K9hS5rdh0\99dY+i>?,eR2@X@`V\-m@\*b`AR'<1W((0:VBIm`-BP2]d<6.^>Y0:Xpr1>!UZ'4BALR"kbHF3G42T^D0H0K[R,_&BZcH.=cGR)Fp8Q0MW0]:G::@mY/)(XV9F3!a0l:`a'7?#qD'sMpYeF3A$=e;buF7+qp3's+f&gJ$<_0;1K-C4[9%B8`Qab8_^P6)U\lYJ=['fi!k$f<#m\+WWS_UMV,AI#Qd0?Rm[O/VTsDl"18mF>bG^P/t9),T?(q$f&G;b`"$7/#Q"Rn2Q0<-nR9R^L^<DLl<&lifEp4';oN.]E5haIT>HD-"5?,RJ^#:C)\)3V14QHH04)@Tc.s\0I%l"S&gRTXL]&I^bB50r/grnhT\$QfOjiM;AHQeBRm[&0DVg5pFglZL0%ZRi^u#/nr'3c:$h*Mt)c%oqnOTC8KX4L=O4b/!.4\TjPP)M-Y!R+pb(JY-p,$=JONBQlYn8s5+OW;</Yo<&S:!l&LmR:G:NBk\HVj_GHkrtR"0s:h"Q@#'8pnJq,co31KnW<:=?`;/H!HY`iI>_U@WN*u:5m*!407s-Ait19lhcn73[/d^/nO4r>^!n6mFLT$Fu2h^RHARo/nO47\a7*R7+i/Oa=]Y"%OS:$h77&$nVOHRhQ7=JmAfPCES'l3-$Wt43^B9!MUa,`\*Y)<[-<lOdH?D;1o4<VS;YoI(5,\a=D=!f2pJ6Ad@/!g_Ha1^-a=:`Lc%A)IR5L78F\fO23'?Vp)kcHfF:@`/b>iD]gotnU3)&(r^nWZLgt0?,7[%/`5+&1'N;U`E==fTN]<-Q`e\,?q]OnN]&=J1/O^W^El>d83qn:tYi:IKk]-oZZu!TGINlNq_uW.k'X!m,>;mK#RGnJ=@30E[\C4"d%jK<Z(oKbA#R_P10V24.+'sEfqJ7l65R(TITK2>8TMs]65j+2LL*+c23&UQ6p@IM>L_OLLa2fSs+3<t4qE0$,7u%CCd,M"A(2$.npkB8+[eZln-m%P6T6m_#lCbK:;)d@MUWu\"lKJUr@#LeO.%]P!)pcA#^LJWlibd:QMmrRl9>VcBiE*p3J,N(-L-so]=X2ZqH\t-^a]_n@f(upfD.$N!:eI$C8UAj5mb(LDf$#FUFcriVF32ELb^h2h)_%@KZBek$HimjS"!Z,M*.Bk9.)Yu`'&KeZUP/+0"1luf^Y*b%.o1"SGsZL1P:)SH,Q[:*H."+_Cmr[5;p&&)\NI8lng(/qB7.Q9kYe"7id'UaAW6;D(%!\N>!m=PZQ=;]Ubi9!'iN_;:_AAbM_R[Y7G4H)<;,O;ar]A$/:2KVAIl3`KFl3j#^bLu-Tm&L/:2>eSq.,X&+UD0/V9(H'$A*+I%Um?DO!Nqm9q&hT"#D.(_;5Fits-I+^HrR&sqmTT>!Boi<*N$Q4VpB7G:`;*4bb?K'3<V$iF`3YkInU6+"Q'$BF*oDDpn@(?C1Q+NKQ2i;``/TS?&BTdB/faEP73$@,i1g`EI/0)K9i%Ln94SG'5/HKlLO+&D:H,"oOnOej'7=kI?L_4ugQkB!gXZG7r%c9p>cA20=>7s`#lPXSWIGS]J9/S>s)Dg.tt0>#9`mGVrjmnT!h.6(7,=PCtL/8_o6_R:#G8JP9tcb6X$dX#5.Bq6_)L'kc]>[_3Fbh]f4VgX[LghlbH+Dc4?%!N^5PhiKX&"@"Jq8'8(jf?Yhb#4O:PudL^8h2NpYUsCb;H]:J;br]jQ'V$I9$:170iZ4lk-?IHAa[hi9?B3eMgbY?%WL(piatEfK.?1h"N-S8*5N19+rGJX5XC(E&PRpY7OatP.-2P:;9EqtKe5_I"EFX_*X3"Eb:'/U&I]JK#W=9(Y`PKumu`MiM87W<GXQm<IW9Sm'ir1rjPoT;N)Lp&%1+p``,HH6n\[;hcZaMeAX%jI9rVAe>tf/!aEs%&WM9N_\#LMc;@q!R]70>PDa5_C-O.Lt3*R4U'c*K^`bB"u.%lWGmT,*drSVkW0m1_BR1-'$;bkYW$]i!TjAW'P=g'81YLf#tH4AWq6[0=D7%V`<Z<dY!R/%;);SC(Hp*&Z,F&:G'M;hZcLbbL)]_l9I"[S3q`G`Z]jm?(B9Y=Q:h:43lIjTWtCqJX?d?cUfAS%ag]J@A@7^Qr2<b=HdE`-I[`j@'1Wd/0Q<3".Z.V,JuAX9SVGNY-_il^Vn)\3M.%Vpl:2uCjTeR:K`D`@R`n@915b?@Tio3+i<>`3#p8?bjs=J!jPZ5-C3]GAC\G+o-*GqG>R0F)/@Q7/=pJi.2D0@jG+*dl/r+R\d[^)jr@DM66E*PgtTM&*[WmHs],^*#7Wb:9Nb)[3LOnf0ILNLll2X9Rr0r-6<BALN$!K9=A+76S42KTcURr18dPq-kn^%]:KR.4%bcG`lsF\S[Hm!rW10):?8A#+L:$Y]]T["4HYC9ku'q@"nF;Da7'R*1"Ni/1?4L!`pl]>Nj&u-@kLi^)!o,^)ue<,%eOBlqY:47f/j&<G8)2"5@c3<&J'0NN]YW734>R!X,1'EXd.C7aMGbpA!sefR]8f,C7A0/'$.SZI!%qHGV3Y[*7>t((0?EYP9Lu*=KViU9G&_n>@FpEJ:?SR6O7G^Ih*tP+efN0.I8e#;Gf#<IakA%IXt1><Q\o#0/aU6B*'cU>uS.2*h<qn:VR(829?1O8W<"i"RG87%i$55@I"o>3>?k\u>-.IFQ9S6Mbe09N8;U*ked?\I,%t#+*Y)#\<$PCBS"P/,Uu@!BlV>1n/hET8?t'[decp_?lZl7*tN=_;horKJRUj/fb'8'u9g%D]A_8)Btm77)Y!$4qk1Z4?7T5:;Jqd-c4JGfnK@;j9%\bT`aSDX=#"Q&[eP@LjaHL"^$Ef"1<guGau:3E$jGeV$1Lp#q)F+X8>b%P5[#Hlkm^oF]_D6T)O\#nf!^L7P6[#cV",)\<*6[^On:<5nW<!3)mJ_[GF1:p1&:XX1fCgq'`C,EK+?$?[%SG*;]PG+(El0GPgY7"_7(3fRq;I2lka?;=D&p5GJ@FT;YKRMq48n5TXqG:N:M1^=u`KgC8,t)oU<)Lc<b/!EigfDcYWdrB60A@++;]caSu^DMI!B[CCf[s7ghN_6I,?+'7Zs;u~>
+endstream
+endobj
+19 0 obj
+<<
+/F1 20 0 R
+/F2 21 0 R
+/F3 22 0 R
+/F4 23 0 R
+>>
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+21 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+22 0 obj
+<<
+/BaseFont /Times-Italic
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+23 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 234.54 18 325.65 31 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072bill\100williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 393.63 18 507.11 31 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/Contents 27 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/ExtGState <<
+/gRLs0 <<
+/CA 0.4
+>>
+/gRLs1 <<
+/CA 1
+>>
+/gRLs2 <<
+/CA 0.5
+>>
+>>
+/Font 28 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+/Annots [ 32 0 R 33 0 R ]
+>>
+endobj
+27 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 7202
+>>
+stream
+GauHP>F4)(EdlWD^uN][2jXLFORu1$j-a^Aa1IaBH]sY7r'F>(Rgpb<:f;5u?_=p&!)W+7F<<$dMcCm%5[DGtI0Hj_.cJ.2rp=o%rV0FlnR&ZO7_SbnZn8A*qc`srG#Oc#=*:>Hh:P>(q";'J]io;4`*u\WOi<VT'3O2(%\r@<(NnE2\q84uqSV']hp9c!qlXtB;o;p9SbhsF1`XLFma^3o\"D1)mqH*4j+OG:gA/ahU8j3ZD4J':;%#n2\d.@T9jruZ[B=6#f:=t*V`q&kDE/2A4.m#<G$_b/Hrp,Y?`7&d^7Wr2e%QperG["T:4%,mb]h]f(m":3lcJBcJRXq"`;JTcC"k5>"-Gj_@6)PY+G+irqQ+:nIR/g?l)*nId\6S'NUrjb7;COS[ie:A[78&P?%^J1qV.W#7B?EmfdgDZP]`m_1IOt&%:$'qFdHAeC0uRQTU@nC34_QgpD[%t"lHnLFAl-u^%$[C/RCABW.&6(<VWGuYtN!PP;.+,e"'0fq\*Ilf4dpQn4oC3]7M`R)!1*C+23N.)BNA>Wkq3\)H42>;k*%$Y'"L13]3=#c!%#WX](GJe?!e-eiG[V:<ct?G-+]Teu8soW\;3W#5k:En#THaP>4H"Z)_oA;cP08WcFq7<N^G,VPcLW3[I6.SAksuV<PK_YB3BWZ;)2'/0"'h^0I<M";AG-FfI3fWjPT6XcpkK12EH)=soNuAC`f0[8&'tafKWbeiHfHS`G3^a;TM1-^X)YeiMKl:,^SCY'%$cSSY0e?0c%Q3n[1S]@P*+F`K"'IY6im)s*#3^fq@7]TpJ>NM`r"`%.uK5dlAj[HC"jnTmt?mth:Kg&sSW^a"Kph]=.5@T&kPK,@*1>:)P04cTn<Qt%=D-5XZE=ONjD+4YjiYP&M]3Hc/i`cVO$klKk==Ja0UU=g<a;9PVQ-U//!1HrS9qXm]LLu!QnrS-X*WGW4coEU'>NV9dN`YHe9dmB$$7]g&aeda7^!o^9#DN2)6ZJWIH<k&c0BBV0h`eb-G'CNenG"$-(m_f<f\r=`Vg_hIJSL@4n9QKir2lqg)74p2E)BGBUK*JiiWc:/a+kVnY3bbK\],#E$;Oonc22Mtc;*/T-9MeRSaB#`@]2l;&#t$(4'028HiE_8?4,so!5R"fPNar35"Soio>5]E<rt@L22dY=ugB52"0?K]Q$C:#t!u>8OZ7K2u8/H0F:k_@Cpp]/9e:i'_h)9A[_1*("2)/8g<QVA"$-&dGkSNZnfjr%Kk%m==dWlB"P3?JAg]1!$.k(=!@F@KP!fc8cT%2A\'uLIk"#hBsUHjqFKIH@4E)LjnFgDKBEX!1)$^3=7&S(\D;_j5bnN?jD)k0FG.Q2i_U)#oq6oZ&,Z$;YPo2!+m'4@:VO"<RD')C-,Uu8iD"LIT)VjOlGM!^aR9oTZ-A`8_>l@(raOpgO7Rs@59B2$>FA%\G+Q.iZ++\W:TZMAh/#*t'7@u)dLk!*d>:A%P05J0sF)86*YW*rR/(4gMr.gk5#U;;Q)[5.d<e/c.3o<R[9rBJK3_#c#X2_b`^"o4^fCa^c3C2Frn2%;3kf^L!a5&!fOHH'0:hL(-+dY+:I[$AL?$#p``e:j`H=@g`&>?BCT;r[tHGe"\9Pr&O,[D7t\_\+UI'A7<0BgX7@'mVU'6[jIZOk&AM)a%aS^l=']!E2ta[Psu8cg!3_q=?l88G2TRFr>0$Zb8Uh#:L$6pZ&Itk824D6?S\XcR3a:Sr^X.q]ifpqqDTmis4RmSk_?iIlkIb4ao`E3Zlk)88L@=_r3$T9(#kbQKl]%eeIf2[5L%\7L+`nUm%=8Ge$Bj8(RefpM8Bt)V9Y)RESqeSLde%c"+P[CZ,F'(B<]ZY3S9B%S'!ue,9OhpnbPd%F[I*?aZ(W!Uf?`i;.=5I&]A;E2om7A=N]B$K`%p4kF2T0&"NZ\gc@@a)nVfNcl/49.0N\nT'g_NZNh;U02gOY*:[sOh&N.PGO/LREX:SR'pJL=7cE1>Y^pU4_3`S]6ODjhdNd!>))DE04(TYgs9?Wh(jT*m^hZE"b-P^CjCWe"kJH]HM<3hoBncSamZi;o=OHt^g,W6`p:+3&K[5ABC"HkRW(6HI<Tq0m`'-/^Nb,9f0]2JF55))9X3mnrFm/npqQ\9T"XRc[&"'OZAbG$7$-Y(bEC'TnUT39irV#CHMh"]K,71WGfC6rKG'mGR84tKU3oOOF`k,<3*>F_Oq>_$.?'hmS7T@g2#3<mC43N9hu`=XjRR+YLn-)^cBj2Dns,e5k?G2@7d:#k1r%_UZ!T11I$jY1\/VA#2M(`Z=G.mU6+rn;1d*Gh(L6-4E#S/lmC3FDrHpO5cZL*jkUb4Nl>d[*SP+][j]SOCS`H$RbKV@Ep!2-$U#&p*+XrM`bG:>uWq0%/8%t;4X:oCKrGWab&FEn[[9=S`n-pXkY\K45:uK;Pc@pQbK?C_(0V(DV1>JXGGOl!9<A?\bWfNk:('\$S/6"&LVMdW;.7,8[;M6Q&JUkD>!"2>m`Tpd*E4QCq%;I"@c3kB4BIXDb8G6:od%L^W$P.=[$N`'fd8aR'A_)_&+HEZ2;3OaXh82G&g]A5uKsS5)s2=bd.#E'S`3cdeEM5(TnbG&oYE/6;>.:`<0.IY#(9W;q;Wi01#HCZrV%GJ`>=bZ+1JVV:0tD11)cnjCY?TYjQ8&K0eLdR17>m[-cEk+$V=H@l"#B7/QP+jT?FOn-,jgP((CC`%$3*ekcq)l!"43QTo"'MY\0]i`RFNmb'1IhL8^7S+(=Mf-\cnB?*2$A02\6XQl,p@;BuIsFT^%)\aWN_qn>97:g_9*n'_41fa?X4O>".YdM0Ii25MQuCS;7NYgn^o<Y(#t^o7h#pNbT8I47@FP9eAhdeKmjiCq?;(K$Kb!\#R:e]_&<;*M,4"+(fUC3sDm=#?9E2/F"$RlFI9;Y\QR8<u;AQJVD<39UTD^5Fofu%s<o>.+K96CPpOS:"`uP.n,]?YhY<<390(7)NL3MI9+DIIu]V^]uM]'rA=4(UjN<mXsf6`1tks$_QF.X$3D=N@R$B25BNr*i-0e1=a@fOMUrrM'gN`jS+@!'`U,*\Vb=gS-KQ#)51b7K>ElScL,/fVo@uYn.=4Uugn^'BDGf]9f;m]$/0R33Obq;'$gD3$,&\h"eT)&PdMdd6qUZ3T_.eYR@1SF?h0^'s6b9-M4?m6T!FWu*btmk8Anp)-\Z$ae4YsK_[?s":RAj[D)DgEM-BB^T[S:gTC(/\0e:Gh;*BREF-9$&eq-'Y5]U8Oq[sL=P[bHf_>5C2[:-V&(%8[@iIi*'!HR(:47oY4s2CtFj9(mKFB5<9#'5BQ;LtII`MZV@A\=F6,6T4pKk<YnZ1Zs$jZtnk#A7?WT/G>E*E_k]V-B0"9#6Ql"kM[+116K-=Um%X4]U@!qF.P="et;],E$'jH3WYaO]@-eRm">O!=E4W=Yr`peL#n\i*Jc3WHLGgpDbd(C35L%DQocA2gD%2jlS!#\SbWXk?+oru9ie[LWa^#5,`a3WDUQVR?a0*dCOb$C0JYDG\\Fr(V2DpRbh)GfeVH6CN"FUP]4KW5`rY/IiIj]uDO562B0W$oU=q>m?$T.EOlNF1`\/@)?b,)Re"GVu,f@+&j4Yg_;(AV/J=TA<A'Kk8;eT^o.9o/8<5CoZFhgaPl)8jGNOB.T$UoS'Tl"i:A8qj:pNZj4fI>/R4,"%J8n8@'_r-3=_Q4F"5oa;DU*cEdlkE\@Z."$F=-WUi4'agrOn!jZSK?a:'K]=%,L=^C3""-sd)k8SbW.d_)/opgJ;t6]2StbEd5<2&AIb1ZL`SZ";]06U>pr0QMt3E)VG!gc&;ha0J;.X`=#j`i^ii!LU,'@q\gioK@7-8G\qUI.k@giH&1^A`TTi-h>pr0QMt0#]PX<F>J.cb'!_gHQ"A-1H\07eq^CV>m$aE.q!WRnTiD-RkjTutWcep3V^57'j+=BN$)h=(CV!2!A!/i`M"JhNm5l??^33n8T"?1*8-4Fas)VP2)=^A^D1#0^0q@1n#G""=C2_On22f800CS#?!JmDF9Ssg*M\).V*R\KGYp>?OMjt"[K$>WVQFe/"?5Y&;*)C`mt6a!&ZiHAH[LW.g;I__uD*JS!S3WM=GN;cFsFL;L>6s-3jZN.a;rfp*TrMeO(1Sb>=5@5([6HfI5n/V['_QlER$!+PXem#An'-tmX<e[d##)lQiQC!UZ#:*X-+Zh,N.T/Q)D/>f$@(amO0//Y;,1;157`NNoVFYDle_i`D4:S84eZO-rU9Z%4\lbKDQt3m6$;raAbNpU0:\V@<MHKdql>V)f>GsL@?L?nPEAq@[(/XgI3WLA=ZmSc%[P2\k%T:4C@H7h#T<Jn8q1klX4SKD)5pm2ZF)BMMo$Nb0Cais+?0$[WaA!X3HH9/V[J#^&,J?4>U%jjHaB^>lA5':8cU/h7jRaO+_H6Zt/jhRGl-<'^^JOgV^@1-[/adP"_fO'3H%'@CB?nch.PWkZ\[b'D=YqjR;s3:djghp=/*80.2g=IpEQXQW_l20B[r$`-h[F^bB1JsP0IZ$W-pCK,)'IH0`XN.f_Wd3kD[#3)]Q&LOOkgTf(@qFe3log):C`!KhQIr1U+)(h;QLkLa9RQaRlG/)&1h1+m2uM84cG7tm\%qGi^Cd3lh)6.Cp;sGB+&@Rg#8>1X=N5_8rIPqV0<"om)Gl+$:S/u(OW&0>g./"E#NYM:^`iVLQE,o_RSMY;@8Bl.>98XJMcH5AK-_oXrUh]UgtA_!#@GBe`TKF5SB,C`(.+G4C\HZM,8s[+9[f]Lphl2PZ]B2K/g^h6qo^R8BKjI(jD=(2D4u^GXP-WXK`X@\o=`4j7@&h?Q\BV'Ian:a9Ya#F^<L>%[@I(VhSVF+>^5ISH+N[-T63CL.__I6f$gBa^CbI@ksGQ-L!p4,%m)1$o2*Lr2saL3,44U3-Y]73G-,=$_hg0BGUZ1FFn9@-T7]BfKcuaNgl!VED.]8j<U9E:#nug5(K3"k=MR]&OkXBfG;5"U4;A6TnBQSKuUXm9EFp.=;#J,PBMT<`_b;P_MoPl5B;QVph!s_I+sXHr@">eL(ng?M5fU!(jPkd-WQf+8Ms-$7.>m8;E%qCY!q]!EuL_eR9L7`9qEW17:%Y,-=r?p:1SJkC,/PiQs[u2X_8(r\qM\.),0do7o,h]C5(P%+6`"Jq9i<@$g0\'>Kf0Qj+5[Rs+B@7\ufPhs6&FF&@XeT+WS!53q%BT.HAkOJnr$jFNjp')BbTZ\CeXg&gY=-S08,#nTg5p4aiL&b&i([cC]YN?+7Jr@`*^<b--i\?4*O!Nl5<T9mWqIgrXesJISG9J]tEtfVo2N7:'kdn0^qL:R1*=#2hut,86JV:pH4\MS,A$=3I:NdO#["pLg*l6LscRq]$[6QfiYE";qpcQj7Qi,Q;p7AR$NW`4e=)Q>U0?LCRZU_0;!@fZ\R7?-CrG2He[%$]FhWPJ!*(\Oe#9hcW2sCZ")P-8I?=\aQ>XV2DpRbh)G,DG[Q+J"Z`A4?GVEqG[D+U<X6G"eO#0#[SbmTc`aDqtZ`*?^3/5=8L_MQ&4X91,lsiP(=9"2p7K^@J)T959L[q5EiYRV3@]I]U@!q1V\cD?d?2j[&":V\+:!X*KX1t]US/3<bq&uegNYQk3"cjf..*ik1fu^S0=8VakQpF8L@3FgoOQed/Mf$Yl9L^R*6QnSLg%53C$'JQ35Q5O'd7;<d@*l><q.p4J5N#`@s`gX=q))XbLDTQfm'B(:W)]V)u/3l(cLkb\\u'AC\WA9tR]V=e4<[1stGZju/Q$QE"-A>XlGnbtB'e%NZ7W'S<%dSIsKrLU?r.3":59M2_AC5C]>Woa]c3IXIj9/\S'h:lJ@O3Hbq(l#^s;e#go93o4C`_Jr40.2p"0FuE`KC,>p&F)[,2js,'BOmEqeRt-_J3i3:@>%J,:D.(3+J\ps%+@Y)$F@#I&^,G)qNr6oGQ]A>XXtqVWiH+"oj4>9c50EIFNi'Rhhuf"j<E%C"a3iVlfSt\>O;X(E:-d!Z',s%\j(K.2p,S/Q9i;jmaUC[4-V>%4PFR\]AbsaYf8*3Ym48Q?[Q0B!O:jtKXCrCMZ#nEN:#VmoLM00fK6PGu3*L)2a(-sCdF*m"7*[(@"#sJ1T!SgGB-'!Zjq48\ll4MqMm12A_LBD7N&?%l8_]2402dK[Rc/p3]R1C]]SYC-n@sg/j5sjANocA/R5^DJNQ_a%d3$-$$]JM<"L[8u9`A-m=`pR9QW6mL5CPN:KtX+uAa#36i8l_4:OR_8UkjNLU4L@ZY%6*'.)%^tiUOrU7t9]smj?h/;+EpqP[@c2[^JVa6-C2Z-D%qVIh6nar8[7!POm*FlN#JB.linZq/,5)9KN>I2_Mc^YQP)^D!AnhoS5gYR4Z+W',T8ZQ^]h;/A9a<Ut5@iM]upSRE04/NL_V#jNV5Lg<p@IIF3:2GOh:G2=>hfDINe,@Km`Gi][5&E%\60pe<9bpV<EFH,@I\qbQ4R1a2m(ql`UmY+h3#"k#s`9"`pf&Q5(%oW8"(+R]X^1R\,93a&K(S&p%@ru!3XjA-ooD[aU;?,p@lmUQ5'WDEM9lcW*d\NR4pkX4J?^=-->mB?Mfd"GQS]1VAq5Ca,3bm"N)Dbfk)L7[^<9J\L)@X>Z[Dje777PBRUUm!p.Ge$Bj8,m%E]Cmmi^G7R,\UUH>V2DpRbh)G>VT(g;K6O\i%!4nGT+Bc:-+Ypo[04C^MRfY`j,V+63;?JpSS*]@b\KpUpuJeO,NbtAE`s,.gI/p`X%O9*,\*VsN@GF=@4fp79-UGpA;!&p;jk7n$cU4)PH7i,<aCV(It2_Q:s,$R>H6/D_9)\0O<'BlIdGoeh%I/4[rK$h:k-7<2XaLhS8S#U@X$G[G'LrH]\SVjE2>dX'-:;K^VQt<;^S]Z)@nXd??OZp0%s[Xq1gU%-o<\WP=CP(#e6U3HPOn'=FZ`BI=0+A,YhfBZ<m"K_b//N_dU'oZ8WhjQ1N4Ed'\WfL?oH>c3HDAIb2Q"%Fp6u1pUoeN=7ITn]]M+"X378j`,O&D-8n75&#FX9_HT5^dEg>dU++VcEpBo,F%$sT)MFHE9:^nm#-(@;q7po)>?Z!1g8Y#[X?(9$:[jTmt&-UV5*hEn)qAf#(/1O^K^ZD'^E_YRaci34'9&C4'gH1r<'3]h6-eHcZlk]kFM7X1NiX(Q3[-(mdO$;4l#hY?f.ErXZ$1e0HRTd~>
+endstream
+endobj
+28 0 obj
+<<
+/F1 29 0 R
+/F2 30 0 R
+/F3 31 0 R
+>>
+endobj
+29 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+30 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+31 0 obj
+<<
+/BaseFont /Times-Italic
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 237.04 14 328.15 27 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072bill\100williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 402.8 14 516.28 27 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/Contents 35 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font 36 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+/Annots [ 41 0 R 42 0 R ]
+>>
+endobj
+35 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 4665
+>>
+stream
+Gau/\gNMA\nU8.RO)=/nM*'pf1i]$D4h3P\igua:(Q+q53o$R;(ZdV`hmi_4.';(dGT4\]!JhU%Ad3;WBdl[L,O)[?$1[\Bq"qNu80onF$#'_k0"r,T0,B8i;L9u&)2sjc>%`6I`9(Yt-q\0.-q5"&U;49te0S!"_J=D)&q@IEeEcM%gNJq;l*Y3Vib`m(#[,<bMMq5giX8r;G[*iT7TpUu.(!(,<9&j>852e3_ED51$ADR0$85%Uo#8?"D$G"3[=?]\B4AUkGFRP$fACb`iOPmOm'#`7W'u+tC]O5QL.cCN7eF*5<VQ1:VA@dcpnf"=aDY!qlQTum]+Wa"-Bi[H=ZM>_Xr!?>cBi!/5U["=Bd5s;<l.BRI%[?>3+(=dfo!Aj`9@O0NFm`lX`0R>dqgOk"uOS6U't=41/3gW1lHQb/:Le;<GB*E,d.=q%@j\,8CX)QrQg0K.e,TBrsaJ8_e,4.Y[SJX2\G6i<=sgL:eJ!7e3V0mo4A#b!MDrudPIK_"lalrZ"0M7/CTgE3-Q7f@9+T*1W\l5a0cRfc/Np:#5C$/(<[?1<WpPhGS?;R$LEQK>m/e?rW;WCk]2E^*%A]dK%9X07"Y_8NLFH6+.hM'e::9G&t$@7$#4eVB(>I!7h,0QL4A]k=YP5=X`->*iEq0cXQiNN>H7gW?oE]ZXYqSEfif+eB6,@I)5&Go")++.;UJl`OO4h`(q:V!W'f]::bolo!N_LKOO6haTh>b@KZ)1KZR%@KZ!1%bJiuu[K8*(h%Ul`IU6MGk$eBld6-,7h+]K0kcAa4bQ\M,E5u!EKP9)9]l,uJJXG/1u%.\G^M$IK>)D7DacsRF3_#Npp7r*[4%\Ar-0$meCJ?XYAPQjA(KVX0?B%:EZ5BP-S?0/\,4buD:):mX:0QYe&m)f<OKUs*Jojnk1_tKmg&D7^_aZQqPP<J0Y7=.ptSa8q%b[FD)m!tbV4@TH-*25go1m,ge>W<lPIZE%oOnk@d7,9KC]gSLuLStqi,/=q=%I=(jaU#[RP6HKCk9k7m+<r$W`'B@n0g8d$Z^6U]ZQdA[TX`-b=uu12RM/(\R(3jbT#3`+T',0@L=P+/7mZ`C3)&YVQ41Xo.N/FU8\[`]P<g$c7Y<C+2&V&r1QOpE;C"P"^CpZ^T'28%9]U1qB2LMUF2T2WbYa#N@<S<*1uU0#^_G'5.m4"LYWNRUWmBW9`WkJWCj\65>"2s8U'rM19qK]Sg`ngq^t6kdk;X\<fI$mEb#I5*Zn4mS.]\D;,sc[pXU>\"!cmdDkQ!+.-TD,R=;<)A9*4&$(VU4k)RB"`HJ7Q"OiM];mrRk1bQ?E)UTM7E2tpV,brjV,$`k/ql=d+!NN&:"PG-^_6=QhaA>iO@Y)YQ5]ZJA09aG-h2HhHO)9LpCbsH(&LD9O!%Y7h>A$e=P+:iFq,HDge0#Ua\\lMJVHZ2*KEWj@'E(:1JSi7hf8B3NW7%T-G#`0$p#4+rAV^NWsfGEC(O4+H:'IKD$dT*Y4fS'!VLK0A-&ga@ORE8@k+a/Pgd_4Gm[10[QdjgKX*g'b[kiH;S%.G'p5:$h?0iC;d$c1+kipL_&;er(KX=Jt0$unb0S/TGqn-k6h"=DWV><;^LgR.(/m:D$R]h@CgMT>q^aMu2\/kiJeZDkud>Xr=V-KO'')CQ2@%4M\36)Y#:'Z!e0\s?;J$`P;)i!q0)+9t*8B1S:",G@.P%&A\rK8Ul!@ms"CY\2)b%q2-^+Fjjl%)c]j(@i.7D8`ROcPL%"&]00_JPI^pVSsr<VE70KpAh%m6p#2gm.sh0QnVc's6!l/d;E>RBK*0k6ZuBDc2e^r=2/Z\^-9g+-(@"p=\BSAi/'!U!,6piMrmiqnaZ1`UdYb59*`"s-?k4QI!=D`&q,2c50)/OoMC,Mn)<H@m6s)XfMfq44I51^iB3@cCfU[ImYVd-[#.r#'prHa!aip<.n`Fq+h;g*^tT%uM262,>0'XY9DOZ=TqKWl@uk?_4RPMt(@W2Ofuem@OW$SHO&nnKR%K$hEC]QX@nN%/8b$b&)cOBjPQ0P6D-r4gE!7T"?e=;;hL_kQRoOh+77^t;qb2[o=#1HB;"CJNR>I"q8PJ/lmeL+@hT\LQD%\!XR0_gdk.p(&N"jS_6MO2#h!\>#\eS:PbP&Oc[QF8R9C<t'/(=%RpOA!:FZ4,[[Fj$qh&r.p2;la/Gjmms"\.T'J;e!8!b5AH`o\a)UX7'Wgf(`jN1?raPXu#]AL`L3QiibW+At=_$6TeOaM)QcoekB>NIncX2qn@l(lVYRelOO,63Yc^";t^7.<USL#\C7J],6E!l)%Qo^o_UXK#BXg.U1U3Z-&@I7mCZ9<Zs09.dUSG89b7fN`CfdM@`>%-7n4*nsdTJO>XuFU5GdmV=D;To$AH?Z0KEl:r7GgX.I<j.9>\"!sciP]D:\h97+Bl"ijb5X^S;@1[)emI[^AL?aYAKHoY9tdNE&H8U*:@iQ^rdnGr9987qtIa=7BJW#%FD*PL+#_Zfj<G4Zr-RiQnjpon3h*IT!Jj#tZMT$EA1$#4YU9oqf<->,h54^eh"G4ZHeZQ+B,fS0=1jbU<]61(uGnKK'GkHNeQ4^IAlksk!le)&_:2BT/jp43B9@L#'d$0j3i5%3e?T.lT&$"NRSJk&Dn2U<b<eu0'7cR4ZCq#j'Q3m<ga9NVsPk>I)o"9-J)SN(WD2RhV'6#7t#D;FdkTt>`r8uXaY"o?*/M.^GVI^42uSnf0#cS^[D>Q`_S]K5-mdsUTF\V<uQ>f3M)CG;!0=&$6FKJdan0(CD)9A!k6gpUnQU>B7PgsAg*#9oWEW<u!@Meq%b^nn'4$<'s)_K8=KR'%K2@CkGJ$sSU*#Y^?iHOrS74G6)'_Jk'tJHo0lne:iD,+F]-Wmqg2TINSuRc5%K@34*^>Z3#/#EeCfN"[BS,ia,rTjoGDo#J5sI<E9><`K;;![)/4eR=4d@m;3*H13J+CpeRoMZ'h-a4IHY)`XH3kQ!hr1%=@mVRup'-[C1`.!E&bHaN"I+*^+FZXAW%`5,@K=R@,UCV^6TdnsJ34[!j.)@ehMG\ec%_4ufFc0(\Bg]n\8b^F//7JFXFj?D!*k+KrR8"t5DpRuH:!IN]^?pgm<]?P<$WE0cWGI(BEVas#g,Gb1((a6SbM%OKNg:5P@(ho4&29tAkR>VYq%s'JjOMj[d-H>h63#JnIm`m+JmDk`l>OU:j]%mZ@h4V?hlJ#qQ&r,;UGMT/(:fb+,Q(/4Y.Gh@.\H$?.KJ^uP*mkl0.)T;?dO,&.PR0$-@=CNq^e!uX!gK3h^$+/Z\Da%-j:u9.gX.,S`A2h_bcqSM/=']\6P[Os.@/);W\ig9Q)=Js.SY2kd]fQML;4MHY_QZ):K8<2UKE6Y:b3QP9j#J4jS-HLU-rC*;e2Uc*5594n:iN'4E7.k(up9O#(Zb-o2X#n?MsH5X05i:I!<RkbnOPc6E.4bgW%i&O58-m.Q-]$T\T*XV=q+(!RpAhS!lM@qS0*aV1Qi(bdHFNj(1X1Y1kP2Gi,Y7?KjT!h(6FbONKlNo_^oEctc`I]*`TYag3D:pN+ZT?n^^OYamlaO.uB9k&\j[SjhU>"IWn"`^J.id,\?X'B[)BSg@5rMe>mVV[0cC"2FD3r--e#m'"2TIgc+e)MVUkM7;<@*DR2p/ji2!1DrMW5EhcJ]PA7&):BqTBq3L4S'+Wr\I=`u1/rQP_t\mF0Y%T:`Uh/InJ?SV2B\pB+E$M7RVM0#c+^lkYu83gFSClKI]<fLPKU1PEuC:8G?t&ML,;MC)Wu1fj>&:Z>_](I1*e93@=5p3kZik)id#':b':,(VX&<7K\Z"SgilK)DRt.Pf9<7Q#JuFkB@i7fJhZE=[VP$YDlE/S<tmr%$A)pL3L8#B84B_:%9,[hnWUq-=Sub;,FhVgH?;FZLCV]+`>ZFg`Y`D1:.5H::7e'H,Z8[<2Fnp@IK;0`k[4pR:r5TP3r2_Vl1`i-2%u"hgE6@T03:o)-C3_?+BU'`<J'i#>7I(fV=OVdral`1lFsI:'Q:Q%\d!';lZR^QjZ2$$eKnn.YlhUWoK<UjHAuJD^3HHN=ht$%<j&1"`P=MY`#`90`=Ct>)UTo`]HS_<I!;0a6;Nu&KJmgoP,3d(n2j#F:PU/M/jo4,&Pr7Y=R44MaiNJ&d_W,d&u!qEICGbSQpKuHh/dmio&U@"[BtW/'iBQ!SL^GQ01&N\"Q[^u!LA!tM`ml'e:AZKXq'q3OsqT:X+R#u,7/5HnSIJ=nY:\0+ccuudhOX$RT+>&Ie;]!Kf0q+F>uT0;jW\CnG<3>^R7!Q8+I^6F3dPc"7MaolA-*1T8TB*a+D?Gm1F!ll<IKuS4<EY?e>+ujIagd,aFpXklupH<)O0NE]BooJt!fW#%$94[GW>Q$u.Rm:nK!si_Y]779r/<Zu]Ng,'563c#ge^`6F)onocWk3"rFh)i1'E'!`Y,aF/7s!,.s4*$)9E#3"FJ@LX7Q1Kk\5M0`p7g8+M>@\AT/aml!'jRiM%/ln9_EuJPSd]Y(>6;MlZDqfKR2-*)+-1'>#rd^!d2=Ic#0NMFV?ktDM%2]QR3sB>iS+74"1jPm#WGI,3Em.cH/XRqlCOdtMfbEH3Y4!O)?:"6./uA;/r!jrW]kW#pJ>38bG'\bVpsl7TfroVmp.KB/'E@TIG/h!nr""]HeAM~>
+endstream
+endobj
+36 0 obj
+<<
+/F1 37 0 R
+/F2 38 0 R
+/F3 39 0 R
+/F4 40 0 R
+>>
+endobj
+37 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+38 0 obj
+<<
+/BaseFont /Times-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+39 0 obj
+<<
+/BaseFont /Times-Italic
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+40 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 237.04 18 328.15 31 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072bill\100williamckyomes\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 402.8 18 516.28 31 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+xref
+0 43
+0000000000 65535 f 
+0000000015 00000 n 
+0000000159 00000 n 
+0000000239 00000 n 
+0000000305 00000 n 
+0000000577 00000 n 
+0000000684 00000 n 
+0000000791 00000 n 
+0000000899 00000 n 
+0000001009 00000 n 
+0000001121 00000 n 
+0000001231 00000 n 
+0000001265 00000 n 
+0000019449 00000 n 
+0000019833 00000 n 
+0000019855 00000 n 
+0000020039 00000 n 
+0000020224 00000 n 
+0000020442 00000 n 
+0000025094 00000 n 
+0000025160 00000 n 
+0000025268 00000 n 
+0000025377 00000 n 
+0000025488 00000 n 
+0000025601 00000 n 
+0000025776 00000 n 
+0000025952 00000 n 
+0000026248 00000 n 
+0000033543 00000 n 
+0000033598 00000 n 
+0000033706 00000 n 
+0000033815 00000 n 
+0000033926 00000 n 
+0000034101 00000 n 
+0000034276 00000 n 
+0000034494 00000 n 
+0000039252 00000 n 
+0000039318 00000 n 
+0000039426 00000 n 
+0000039535 00000 n 
+0000039646 00000 n 
+0000039759 00000 n 
+0000039934 00000 n 
+trailer
+<<
+/Size 43
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+40109
+%%EOF

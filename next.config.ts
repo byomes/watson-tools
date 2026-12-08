@@ -12,6 +12,11 @@ const PRIVATE_PATHS = ["/voice-editor", "/kitfy", "/chi", "/money", "/xmas", "/f
 const nextConfig: NextConfig = {
   // Watson chat uploads go up to 25 MB; the default proxy body cap is 10 MB.
   experimental: { proxyClientMaxBodySize: "30mb" },
+  // Church tech handouts (2026-12-08): public PDF, saved to the phone instead of just previewed.
+  async headers() {
+    const download = [{ key: "Content-Disposition", value: 'attachment; filename="church-tech-handouts.pdf"' }];
+    return ["/handouts", "/handouts/church-tech-handouts.pdf"].map((source) => ({ source, headers: download }));
+  },
   async redirects() {
     if (!process.env.VERCEL) return [];
     // 2026-11-04: the Catalyst connect card now lives on the 9e9 server. Temporary (307)
@@ -67,6 +72,7 @@ const nextConfig: NextConfig = {
   // carry this prefix — the destination just needs to match.
   async rewrites() {
     return [
+      { source: "/handouts", destination: "/handouts/church-tech-handouts.pdf" },
       // GED Study Coach: a static, client-side app served from public/ged/.
       // /ged has no file of its own, so map it to the page; assets are
       // referenced by absolute /ged/* paths.
