@@ -1600,6 +1600,8 @@ export default function SmsApp() {
   }, [threads])
 
   async function openThread(id: number) {
+    // A search is done once a chat has been opened (same as the iPhone app).
+    setQuery('')
     setActiveId(id)
     setView('thread')
     setCompose(loadDraft(id))
@@ -2122,6 +2124,17 @@ export default function SmsApp() {
                 className="bg-transparent outline-none flex-1 text-[17px]"
                 style={{ color: COLORS.ink }}
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="flex-none"
+                  style={{ color: COLORS.inkSoft }}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.3 13-1.3 1.3-3-3-3 3L7.7 15l3-3-3-3L9 7.7l3 3 3-3L16.3 9l-3 3z" /></svg>
+                </button>
+              )}
             </div>
           </div>
           {!showArchived && <ThreadFilters value={threadFilter} onChange={setThreadFilter} colors={COLORS} />}
