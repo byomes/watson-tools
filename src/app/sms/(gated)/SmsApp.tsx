@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSmsTheme } from '@/lib/useSmsTheme'
 import { useSmsPush } from '@/lib/useSmsPush'
+import GifPicker from './GifPicker'
 import { ContactEditor, ContactsPanel, type SmsContact } from './ContactsPanel'
 import { ThreadFilters, ThreadRow } from './ThreadList'
 import { selectThreads, type ThreadFilter } from './threadListLogic'
@@ -587,6 +588,7 @@ export default function SmsApp() {
     Object.fromEntries(CONTEXT_FIELDS.map((f) => [f.key, true])) as Record<ContextFieldKey, boolean>,
   )
   const [attachedImage, setAttachedImage] = useState<{ dataUrl: string; mimeType: string } | null>(null)
+  const [showGifs, setShowGifs] = useState(false)
   const [editingScheduledId, setEditingScheduledId] = useState<number | null>(null)
   const [gatewayOk, setGatewayOk] = useState<boolean | null>(null)
   const [batteryPct, setBatteryPct] = useState<number | null>(null)
@@ -1665,6 +1667,11 @@ export default function SmsApp() {
         reader.onerror = () => reject(reader.error)
         reader.readAsDataURL(blob)
       })
+    // Redrawing a GIF would freeze it, so one small enough for a text message goes as it is.
+    if (file.type === 'image/gif' && file.size <= 1_000_000) {
+      setAttachedImage({ dataUrl: await readAsDataUrl(file), mimeType: file.type })
+      return
+    }
     try {
       const bitmap = await createImageBitmap(file)
       const MAX_BYTES = 900 * 1024
@@ -2803,6 +2810,9 @@ export default function SmsApp() {
                 </button>
               </div>
             )}
+            {showGifs && (
+              <GifPicker colors={COLORS} onClose={() => setShowGifs(false)} onPick={(image) => { setAttachedImage(image); setShowGifs(false) }} />
+            )}
             <div className="flex items-end gap-2">
             <div className="relative flex items-center gap-2">
               <button
@@ -2831,6 +2841,14 @@ export default function SmsApp() {
                       }}
                     />
                   </label>
+                  <button
+                    type="button"
+                    onClick={() => { setComposerMenuOpen(false); setShowGifs(true) }}
+                    className="flex items-center w-full px-4 py-3 text-left"
+                    style={{ borderBottom: `0.5px solid ${COLORS.line}` }}
+                  >
+                    GIF
+                  </button>
                   <button
                     type="button"
                     onClick={() => { setComposerMenuOpen(false); setShowTemplates((s) => !s) }}
