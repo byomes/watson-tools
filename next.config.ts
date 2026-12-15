@@ -56,7 +56,10 @@ const nextConfig: NextConfig = {
       ...catTo(["/cat/bday"], "/dates/"),
       ...catTo(["/cat/event-duplicates"], "/events/duplicates"),
     ];
-    return [connectCard, ...catToNine, sandbox, lms, parent, chat, watson, ...news, ...PRIVATE_PATHS.flatMap((p) => {
+    // 2026-12-14: /upload is the public "send Bill a file" page on the Beelink (watson jobs/filedrop). It replaces the
+    // old PIN upload page at this address; delete these two lines to bring that back.
+    const drop = ["/upload", "/upload/:path*"].map((source) => ({ source, destination: "https://watson.tail0243ff.ts.net:8443/drop/bw402-lfHd6K", permanent: false }));
+    return [connectCard, ...drop, ...catToNine, sandbox, lms, parent, chat, watson, ...news, ...PRIVATE_PATHS.flatMap((p) => {
       const app = p.slice(1);
       return [
         { source: p, destination: `/private-forward.html?app=${app}`, permanent: false },
