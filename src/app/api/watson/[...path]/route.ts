@@ -8,6 +8,7 @@ async function proxy(request: NextRequest, context: Context) {
   const { path } = await context.params
   const valid = path.length === 1 && ['models', 'chats', 'chats-search', 'skills', 'uploads'].includes(path[0])
     || path.length === 2 && path[0] === 'identity' && path[1] === 'default'
+    || path.length === 1 && path[0] === 'identity'
     || path.length === 2 && path[0] === 'chats' && /^[a-f\d-]{36}$/i.test(path[1])
     || path.length === 2 && path[0] === 'uploads' && /^[a-f\d-]{36}$/i.test(path[1])
     || path.length === 1 && path[0] === 'chat'
