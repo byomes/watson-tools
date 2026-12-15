@@ -35,7 +35,7 @@ function ExampleButton({ phrase }: { phrase: string }) {
   }
   return (
     <button type="button" onClick={copy} className="mt-2 block w-full rounded-lg border border-dashed border-slate-300 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">
-      <span className="text-xs text-slate-500 dark:text-slate-400">{copied ? 'Copied. Say it to Watson.' : 'Tap to copy. Say it to Watson:'}</span>
+      <span className="text-xs text-slate-600 dark:text-slate-400">{copied ? 'Copied. Say it to Watson.' : 'Tap to copy. Say it to Watson:'}</span>
       <span className="mt-0.5 block">{phrase}</span>
     </button>
   )
@@ -49,7 +49,7 @@ function ToolCard({ tool }: { tool: Tool }) {
         <h3 className="font-medium">{plainName(tool.name)}</h3>
         <Badges tool={tool} />
         <p className="text-sm text-slate-600 dark:text-slate-300">{tool.description}</p>
-        {note && <p className="text-xs text-slate-500 dark:text-slate-400">{note}</p>}
+        {note && <p className="text-xs text-slate-600 dark:text-slate-400">{note}</p>}
       </div>
       <ExampleButton phrase={tool.example} />
     </li>
@@ -108,9 +108,9 @@ export default function ToolsPage() {
           type="search"
           value={query}
           onChange={event => setQuery(event.target.value)}
-          placeholder="Search tools and skills"
+         placeholder="Search tools and skills"
           aria-label="Search tools and skills"
-          className="mt-4 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-900"
+          className="mt-4 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base placeholder:text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:placeholder:text-slate-400"
         />
 
         {failed && (
@@ -118,15 +118,15 @@ export default function ToolsPage() {
             Could not load the tools list. <button type="button" className="underline" onClick={() => void load()}>Try again</button>
           </div>
         )}
-        {!data && !failed && <p className="mt-6 text-sm text-slate-500">Loading...</p>}
+        {!data && !failed && <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">Loading...</p>}
 
-        {data && query.trim() !== '' && <p className="mt-4 text-sm text-slate-500">{shown} tools and {skills.length} skills match.</p>}
+        {data && query.trim() !== '' && <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">{shown} tools and {skills.length} skills match.</p>}
 
         {data && sections.map(section => (
           <details key={section.group} open className="group mt-6">
             <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg bg-slate-100 px-4 py-3 font-semibold dark:bg-slate-800">
-              <span>{section.group} <span className="font-normal text-slate-500 dark:text-slate-400">({section.tools.length})</span></span>
-              <span aria-hidden="true" className="text-slate-500 transition-transform group-open:rotate-90">›</span>
+              <span>{section.group} <span className="font-normal text-slate-600 dark:text-slate-400">({section.tools.length})</span></span>
+              <span aria-hidden="true" className="text-slate-600 dark:text-slate-400 transition-transform group-open:rotate-90">›</span>
             </summary>
             <ul className="mt-3 space-y-3">
               {section.tools.map(tool => <ToolCard key={tool.name} tool={tool} />)}
@@ -137,10 +137,10 @@ export default function ToolsPage() {
         {data && (
           <details open={query.trim() !== '' || skills.length > 0} className="group mt-6">
             <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg bg-slate-100 px-4 py-3 font-semibold dark:bg-slate-800">
-              <span>Skills <span className="font-normal text-slate-500 dark:text-slate-400">({data.skills_available ? skills.length : 'unavailable'})</span></span>
-              <span aria-hidden="true" className="text-slate-500 transition-transform group-open:rotate-90">›</span>
+              <span>Skills <span className="font-normal text-slate-600 dark:text-slate-400">({data.skills_available ? skills.length : 'unavailable'})</span></span>
+              <span aria-hidden="true" className="text-slate-600 dark:text-slate-400 transition-transform group-open:rotate-90">›</span>
             </summary>
-            {!data.skills_available && <p className="mt-3 text-sm text-slate-500">Skills are unavailable right now. Try again in a minute.</p>}
+            {!data.skills_available && <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">Skills are unavailable right now. Try again in a minute.</p>}
             <ul className="mt-3 space-y-3">
               {skills.map(skill => (
                 <li key={skill.slug} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
@@ -152,10 +152,10 @@ export default function ToolsPage() {
           </details>
         )}
 
-        {data && shown === 0 && skills.length === 0 && <p className="mt-6 text-sm text-slate-500">Nothing matches that search.</p>}
+        {data && shown === 0 && skills.length === 0 && <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">Nothing matches that search.</p>}
 
         {data && (
-          <div className="mt-8 space-y-1 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-8 space-y-1 text-xs text-slate-600 dark:text-slate-400">
             <p><strong>Read</strong> looks something up. <strong>Action</strong> changes or saves something. <strong>Needs your yes</strong> waits for you to confirm first.</p>
             <p><strong>Ready in background</strong> means Watson keeps the answer warm, so it comes back faster.</p>
           </div>
