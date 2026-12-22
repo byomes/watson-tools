@@ -2185,6 +2185,20 @@ export default function SmsApp() {
                 transition: pullStartY.current === null ? 'transform 0.2s' : 'none',
               }}
             >
+            {!showArchived && !query.trim() && (
+              <button
+                onClick={openAttention}
+                className="w-full flex items-center gap-3 px-5 py-3 border-b text-left"
+                style={{ borderColor: COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: COLORS.clay }} className="flex-none">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                  <path d="M12 9v4M12 17h.01" />
+                </svg>
+                <span className="flex-1 text-[17px] font-semibold">At Risk, Critical &amp; Disconnected</span>
+                <span aria-hidden="true" style={{ color: COLORS.inkSoft }}>&rsaquo;</span>
+              </button>
+            )}
             {loading && <div className="px-5 py-6 text-sm" style={{ color: COLORS.inkSoft }}>Loading…</div>}
 
             {!loading && query.trim() && searchHits.length > 0 && (
