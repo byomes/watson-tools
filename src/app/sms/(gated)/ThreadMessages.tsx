@@ -105,7 +105,10 @@ export function ThreadMessages({ messages, phone, isGroup, colors, scrollRef, re
               onContextMenu={(event) => { event.preventDefault(); setMenuId(message.id) }}>
               <div className="px-3 py-2 text-[17px] leading-[1.3] flex flex-col gap-1.5"
                 style={{ borderRadius: BUBBLE_RADIUS, ...tail, ...(outgoing ? { background: colors.moss, color: outgoingInk } : { background: colors.surfaceAlt, color: colors.ink }) }}>
-                {message.media_url && (
+                {message.media_url && /\.(mp4|webm|mov|3gp)$/i.test(message.media_url) && (
+                  <video src={message.media_url} controls playsInline preload="metadata" className="rounded-lg max-w-full" onLoadedMetadata={onImageLoad} />
+                )}
+                {message.media_url && !/\.(mp4|webm|mov|3gp)$/i.test(message.media_url) && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={message.media_url} alt="Attachment" className="rounded-lg max-w-full" onLoad={onImageLoad} />
                 )}
