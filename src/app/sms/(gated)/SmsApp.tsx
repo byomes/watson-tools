@@ -571,6 +571,10 @@ export default function SmsApp() {
   const [attentionMembers, setAttentionMembers] = useState<AttentionMember[]>([])
   const [attentionLoading, setAttentionLoading] = useState(false)
   const [showDismissedAttention, setShowDismissedAttention] = useState(false)
+  // The list-top banner shows only while someone is still waiting on the At Risk list.
+  // Unknown (not loaded yet) counts as hidden, so it never flashes up and vanishes.
+  const [attentionLoaded, setAttentionLoaded] = useState(false)
+  const attentionCheckedAt = useRef(0)
   const [contextCollapsed, setContextCollapsed] = useState(false)
   const [showLinkMember, setShowLinkMember] = useState(false)
   const [linkMemberQuery, setLinkMemberQuery] = useState('')
@@ -1298,10 +1302,25 @@ export default function SmsApp() {
     try {
       const data = await api<{ members: AttentionMember[] }>('/api/sms/attention')
       setAttentionMembers(data.members)
+      setAttentionLoaded(true)
     } catch {
       setAttentionMembers([])
     } finally {
       setAttentionLoading(false)
+    }
+  }
+
+  // Quiet refresh for the banner: no spinner, at most once a minute unless forced, and a failed
+  // fetch leaves the last known answer alone.
+  async function refreshAttention(force = false) {
+    if (!force && Date.now() - attentionCheckedAt.current < 60000) return
+    attentionCheckedAt.current = Date.now()
+    try {
+      const data = await api<{ members: AttentionMember[] }>('/api/sms/attention')
+      setAttentionMembers(data.members)
+      setAttentionLoaded(true)
+    } catch {
+      /* keep what we had */
     }
   }
 
@@ -1583,6 +1602,7 @@ export default function SmsApp() {
         await loadScheduled(activeId).catch(() => {})
       }
       await loadHeartbeat().catch(() => {})
+      await refreshAttention().catch(() => {})
     }
     const interval = setInterval(tick, 25000)
     document.addEventListener('visibilitychange', tick)
@@ -1591,6 +1611,11 @@ export default function SmsApp() {
       document.removeEventListener('visibilitychange', tick)
     }
   }, [activeId])
+
+  useEffect(() => {
+    refreshAttention(true).catch(() => {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const [refreshing, setRefreshing] = useState(false)
   async function manualRefresh() {
@@ -2244,7 +2269,7 @@ export default function SmsApp() {
                 transition: pullStartY.current === null ? 'transform 0.2s' : 'none',
               }}
             >
-            {!showArchived && !query.trim() && (
+            {!showArchived && !query.trim() && attentionLoaded && attentionMembers.some((m) => !m.dismissed) && (
               <button
                 onClick={openAttention}
                 className="w-full flex items-center gap-3 px-5 py-3 border-b text-left"
@@ -4186,7 +4211,7 @@ export default function SmsApp() {
           <div className="w-full max-w-sm max-h-[80vh] rounded-2xl p-5 flex flex-col gap-3" style={{ background: COLORS.surface, color: COLORS.ink }}>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">At Risk, Critical &amp; Disconnected</h3>
-              <button onClick={() => setShowAttention(false)} className="text-sm px-1" style={{ color: COLORS.inkSoft }}>
+              <button onClick={() => { setShowAttention(false); refreshAttention(true) }} className="text-sm px-1" style={{ color: COLORS.inkSoft }}>
                 Close
               </button>
             </div>
