@@ -57,17 +57,25 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
   // 'h' once the gesture is clearly sideways, 'v' once it is clearly vertical. Locking the axis
   // early lets a sideways swipe stop the list from scrolling up and down underneath the finger.
   const lock = useRef<'h' | 'v' | null>(null)
+  // Long press (about half a second without moving) opens the same actions as a right swipe.
+  const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const longPressed = useRef(false)
+  const cancelPress = () => { if (pressTimer.current) { clearTimeout(pressTimer.current); pressTimer.current = null } }
   useEffect(() => {
     const el = rowRef.current
     if (!el) return
     function onStart(event: TouchEvent) {
       start.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
       lock.current = null
+      longPressed.current = false
+      cancelPress()
+      pressTimer.current = setTimeout(() => { longPressed.current = true; setSide('right') }, 550)
     }
     function onMove(event: TouchEvent) {
       if (!start.current) return
       const dx = event.touches[0].clientX - start.current.x
       const dy = event.touches[0].clientY - start.current.y
+      if (Math.abs(dx) >= 6 || Math.abs(dy) >= 6) cancelPress()
       if (!lock.current) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return
         // Slightly biased to sideways: only a clearly up-or-down drag scrolls the list.
@@ -76,6 +84,7 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
       if (lock.current === 'h' && event.cancelable) event.preventDefault()
     }
     function onEnd(event: TouchEvent) {
+      cancelPress()
       const origin = start.current
       const locked = lock.current
       start.current = null
@@ -91,6 +100,7 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
       el.removeEventListener('touchstart', onStart)
       el.removeEventListener('touchmove', onMove)
       el.removeEventListener('touchend', onEnd)
+      cancelPress()
     }
   }, [])
   function action(label: string, run: () => void) {
@@ -101,8 +111,8 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
   }
   const name = displayName(thread)
   const preview = thread.draft_text ? null : previewText(thread.last_message_preview)
-  return <div ref={rowRef} className="relative">
-    <button type="button" onClick={onOpen} className="w-full text-left pl-4 pr-4 py-2 flex items-center gap-3">
+  return <div ref={rowRef} className="relative" onContextMenu={(event) => { event.preventDefault(); setSide('right') }}>
+    <button type="button" onClick={() => { if (longPressed.current) { longPressed.current = false; return } onOpen() }} className="w-full text-left pl-4 pr-4 py-2 flex items-center gap-3">
       <span aria-hidden="true" className="flex-none w-2.5 h-2.5 rounded-full" style={{ background: thread.unread ? colors.moss : 'transparent' }} />
       <AvatarCircle name={name} isGroup={thread.is_group} dark={dark} />
       <div className="flex-1 min-w-0">
@@ -124,7 +134,7 @@ export function ThreadRow({ thread, pinned, colors, displayName, fmtTime, previe
     {/* Separator starts at the text column, like Messages. */}
     <div aria-hidden="true" className="absolute bottom-0 right-0 h-px" style={{ left: TEXT_COLUMN_OFFSET, background: colors.line }} />
     {side && <div className="flex flex-wrap gap-2 px-4 pb-2" aria-label="Conversation actions">
-      {side === 'right' ? <>{action(pinned ? 'Unpin' : 'Pin', onPin)}{thread.unread ? action('Mark read', () => onPatch({ unread: 0 })) : null}</> : <>
+      {side === 'right' ? <>{action(pinned ? 'Unpin' : 'Pin', onPin)}{thread.unread ? action('Mark read', () => onPatch({ unread: 0 })) : action('Mark unread', () => onPatch({ unread: 1 }))}</> : <>
         {action(thread.muted ? 'Unmute' : 'Mute', () => onPatch({ muted: !thread.muted }))}
         {action(thread.snoozed_until ? 'Clear snooze' : 'Snooze 1 hour', toggleSnooze)}
         {action(thread.state === 'archived' ? 'Unarchive' : 'Archive', () => onPatch({ state: thread.state === 'archived' ? 'open' : 'archived' }))}
