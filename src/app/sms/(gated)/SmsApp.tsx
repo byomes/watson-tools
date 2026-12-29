@@ -78,7 +78,7 @@ type Context = {
   } | null
 }
 
-type View ='list' | 'thread' | 'templates' | 'settings' | 'broadcast' | 'broadcastHistory' | 'contacts'
+type View ='list' | 'thread' | 'templates' | 'settings' | 'broadcast' | 'broadcastHistory' | 'scheduledList' | 'contacts'
 
 type GroupFilter = { deacons?: string[]; teams?: string[]; roles?: string[]; campuses?: string[]; events?: number[]; events_not?: number[]; gender?: 'male' | 'female'; attendance?: { mode: 'attended' | 'not_attended'; weeks: number } }
 type SmsGroup = { id: number; name: string; filter: GroupFilter; active_only: boolean; manual_only: boolean; recipient_count: number }
@@ -1181,6 +1181,63 @@ export default function SmsApp() {
     } finally {
       setBroadcastScheduling(false)
     }
+  }
+
+  type AllScheduled = ScheduledMessage & { thread_name: string }
+  const [allScheduled, setAllScheduled] = useState<AllScheduled[]>([])
+  const [allScheduledLoaded, setAllScheduledLoaded] = useState(false)
+  const [editAllId, setEditAllId] = useState<number | null>(null)
+  const [editAllText, setEditAllText] = useState('')
+  const [editAllAt, setEditAllAt] = useState('')
+  const [editAllError, setEditAllError] = useState('')
+  const [editAllSaving, setEditAllSaving] = useState(false)
+
+  async function openScheduledList() {
+    setView('scheduledList')
+    setEditAllId(null)
+    try {
+      const data = await api<{ scheduled: AllScheduled[] }>('/api/sms/scheduled')
+      setAllScheduled(data.scheduled)
+    } catch {
+      setAllScheduled([])
+    } finally {
+      setAllScheduledLoaded(true)
+    }
+  }
+
+  function startEditAll(s: AllScheduled) {
+    setEditAllId(s.id)
+    setEditAllText(s.body)
+    setEditAllError('')
+    const local = new Date(s.send_at.replace(' ', 'T') + 'Z')
+    setEditAllAt(new Date(local.getTime() - local.getTimezoneOffset() * 60000).toISOString().slice(0, 16))
+  }
+
+  async function saveEditAll() {
+    const when = new Date(editAllAt)
+    if (!editAllText.trim() || Number.isNaN(when.getTime()) || when <= new Date()) {
+      setEditAllError('Enter text and a future time.')
+      return
+    }
+    setEditAllSaving(true)
+    try {
+      await api(`/api/sms/scheduled/${editAllId}`, {
+        method: 'PUT',
+        body: JSON.stringify({ text: editAllText.trim(), send_at: when.toISOString().slice(0, 19).replace('T', ' ') }),
+      })
+      setEditAllId(null)
+      await openScheduledList()
+    } catch (e) {
+      setEditAllError(e instanceof Error ? e.message : 'Could not save.')
+    } finally {
+      setEditAllSaving(false)
+    }
+  }
+
+  async function deleteAll(id: number) {
+    if (!window.confirm('Delete this scheduled message?')) return
+    setAllScheduled((prev) => prev.filter((x) => x.id !== id))
+    await api(`/api/sms/scheduled/${id}`, { method: 'DELETE' }).catch(() => {})
   }
 
   async function openBroadcastHistory() {
@@ -3410,6 +3467,66 @@ export default function SmsApp() {
         </div>
       )}
 
+      {/* ---- SCHEDULED MESSAGES VIEW ---- */}
+      {view === 'scheduledList' && (
+        <div className="flex flex-col flex-1 min-h-0">
+          <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: COLORS.line }}>
+            <button onClick={() => setView('settings')} style={{ color: COLORS.moss }} className="font-medium text-sm">
+              ← Settings
+            </button>
+            <h2 className={fraunces('flex-1 text-center text-sm font-semibold')}>Scheduled messages</h2>
+            <div className="w-16" />
+          </div>
+          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-2">
+            {allScheduledLoaded && allScheduled.length === 0 && (
+              <p className="text-sm text-center py-8" style={{ color: COLORS.inkSoft }}>No scheduled messages.</p>
+            )}
+            {allScheduled.map((s) => (
+              <div key={s.id} className="rounded-2xl border p-3 flex flex-col gap-1.5" style={{ borderColor: COLORS.line, background: COLORS.surface }}>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold" style={{ color: COLORS.ink }}>{s.thread_name}</span>
+                  <span className="text-xs" style={{ color: COLORS.inkSoft }}>{fmtScheduled(s.send_at)}</span>
+                </div>
+                {editAllId === s.id ? (
+                  <div className="flex flex-col gap-2">
+                    <textarea
+                      value={editAllText}
+                      onChange={(e) => setEditAllText(e.target.value)}
+                      rows={3}
+                      className="rounded-lg border px-3 py-2 text-sm"
+                      style={{ borderColor: COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
+                    />
+                    <input
+                      type="datetime-local"
+                      value={editAllAt}
+                      onChange={(e) => setEditAllAt(e.target.value)}
+                      className="rounded-lg border px-3 py-2 text-sm"
+                      style={{ borderColor: COLORS.line, background: COLORS.surfaceAlt, color: COLORS.ink }}
+                    />
+                    {editAllError && <p className="text-xs" style={{ color: '#B4443A' }}>{editAllError}</p>}
+                    <div className="flex items-center gap-3 text-xs">
+                      <button onClick={saveEditAll} disabled={editAllSaving} className="font-medium px-3 py-1.5 rounded-lg" style={{ background: COLORS.moss, color: '#fff' }}>
+                        {editAllSaving ? 'Saving…' : 'Save'}
+                      </button>
+                      <button onClick={() => setEditAllId(null)} style={{ color: COLORS.inkSoft }}>Never mind</button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <p className="text-sm" style={{ color: COLORS.ink }}>{s.body}</p>
+                    {s.status === 'failed' && <p className="text-xs" style={{ color: '#B4443A' }}>{s.error || 'Send failed'}</p>}
+                    <div className="flex items-center gap-4 text-xs">
+                      <button onClick={() => startEditAll(s)} className="font-medium" style={{ color: COLORS.moss }}>Edit</button>
+                      <button onClick={() => deleteAll(s.id)} className="font-medium" style={{ color: '#B4443A' }}>Delete</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* ---- BROADCAST HISTORY VIEW ---- */}
       {view === 'broadcastHistory' && (
         <div className="flex flex-col flex-1 min-h-0">
@@ -3710,6 +3827,20 @@ export default function SmsApp() {
                     <path d="M12 7v5l3 3" />
                   </svg>
                   Broadcast history
+                </span>
+                <span style={{ color: COLORS.inkSoft }}>&rsaquo;</span>
+              </button>
+              <button
+                onClick={openScheduledList}
+                className="rounded-2xl border p-3 flex items-center justify-between text-sm"
+                style={{ borderColor: COLORS.line, background: COLORS.surface, color: COLORS.ink }}
+              >
+                <span className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                  Scheduled messages
                 </span>
                 <span style={{ color: COLORS.inkSoft }}>&rsaquo;</span>
               </button>
