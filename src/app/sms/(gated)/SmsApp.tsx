@@ -562,6 +562,7 @@ export default function SmsApp() {
   const [showArchived, setShowArchived] = useState(false)
   const [archivedThreads, setArchivedThreads] = useState<Thread[]>([])
   const [searchHits, setSearchHits] = useState<SearchHit[]>([])
+  const [hitsOpen, setHitsOpen] = useState(false)
   const [context, setContext] = useState<Context | null>(null)
   const [showSnooze, setShowSnooze] = useState(false)
   const [snoozeAt, setSnoozeAt] = useState('')
@@ -1448,6 +1449,7 @@ export default function SmsApp() {
     const q = query.trim()
     if (!q) {
       setSearchHits([])
+      setHitsOpen(false)
       return
     }
     const timer = setTimeout(() => {
@@ -2260,10 +2262,17 @@ export default function SmsApp() {
 
             {!loading && query.trim() && searchHits.length > 0 && (
               <div className="pb-2">
-                <div className="px-5 pb-1 text-xs font-medium" style={{ color: COLORS.inkSoft }}>
-                  Messages
-                </div>
-                {searchHits.map((h) => (
+                <button
+                  onClick={() => setHitsOpen((o) => !o)}
+                  aria-expanded={hitsOpen}
+                  className="w-full flex items-center gap-2 px-5 py-2 text-sm font-medium border-b"
+                  style={{ color: COLORS.ink, borderColor: COLORS.line }}
+                >
+                  <span aria-hidden="true" style={{ color: COLORS.inkSoft }}>{hitsOpen ? '▾' : '▸'}</span>
+                  <span className="flex-1 text-left">Keyword matches in messages</span>
+                  <span className="text-xs" style={{ color: COLORS.inkSoft }}>{searchHits.length}</span>
+                </button>
+                {hitsOpen && searchHits.map((h) => (
                   <button
                     key={h.message_id}
                     onClick={() => openThread(h.thread_id)}
