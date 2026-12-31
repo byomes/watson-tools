@@ -1,6 +1,7 @@
 export type ChatEvent =
   | { type: 'token'; text: string }
   | { type: 'tool'; name: string }
+  | { type: 'thinking'; text: string }
   | { type: 'done'; reply: string; session_id?: string; first_token_ms?: number; latency_ms?: number; tokens?: number; cost_usd?: number; tools?: string[] }
   | { type: 'error'; message: string }
 
@@ -11,7 +12,7 @@ export function parseLines(buffer: string): { events: ChatEvent[]; rest: string 
   for (const line of lines) {
     try {
       const event = JSON.parse(line) as ChatEvent
-      if (['token', 'tool', 'done', 'error'].includes(event.type)) events.push(event)
+      if (['token', 'tool', 'thinking', 'done', 'error'].includes(event.type)) events.push(event)
     } catch { /* Ignore incomplete or malformed lines. */ }
   }
   return { events, rest }

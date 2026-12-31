@@ -98,3 +98,15 @@ html.cat-refresh-h1 h1 {
   --color-blue-950: #0c2a15;
   --color-indigo-500: #219f40;
 }
+
+/* highlight.js token colours for Watson code blocks (CodeBlock.tsx). Light and dark. */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in { color: #1d4ed8; }
+.hljs-string, .hljs-attr, .hljs-template-tag { color: #047857; }
+.hljs-comment, .hljs-quote { color: #64748b; font-style: italic; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #b45309; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #7c3aed; }
+.dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-literal, .dark .hljs-built_in { color: #93c5fd; }
+.dark .hljs-string, .dark .hljs-attr, .dark .hljs-template-tag { color: #6ee7b7; }
+.dark .hljs-comment, .dark .hljs-quote { color: #94a3b8; }
+.dark .hljs-number, .dark .hljs-symbol, .dark .hljs-bullet { color: #fcd34d; }
+.dark .hljs-title, .dark .hljs-title.function_, .dark .hljs-section { color: #c4b5fd; }

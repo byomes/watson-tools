@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import CodeBlock from './CodeBlock'
+import { parseTable } from './richLogic'
 
 function inline(source: string): ReactNode[] {
   const parts: ReactNode[] = []
@@ -66,14 +68,17 @@ export default function Markdown({ source }: { source: string }) {
       const start = index++
       while (index < lines.length && !/^\s*```/.test(lines[index])) code.push(lines[index++])
       if (index < lines.length) index++
-      blocks.push(<pre key={start} className="my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 text-sm dark:bg-slate-800"><code data-language={language}>{code.join('\n')}</code></pre>)
+      blocks.push(<CodeBlock key={start} language={language} code={code.join('\n')} />)
       continue
     }
-    if (/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)) { blocks.push(<hr key={index++} className="my-4 border-slate-300 dark:border-slate-700" />); continue }
-    const heading = /^(#{1,6})\s+(.+)$/.exec(line)
-    if (heading) {
-      const size = ['text-2xl', 'text-xl', 'text-lg', 'text-base', 'text-base', 'text-base'][heading[1].length - 1]
-      blocks.push(<div key={index++} role="heading" aria-level={heading[1].length} className={`mb-2 mt-4 font-semibold ${size}`}>{inline(heading[2])}</div>)
+    if (line.includes('|') && index + 1 < lines.length && parseTable([line, lines[index + 1]])) {
+      const start = index
+      let end = index + 2
+      while (end < lines.length && lines[end].includes('|') && lines[end].trim()) end++
+      const table = parseTable(lines.slice(start, end))!
+      const align = (i: number) => table.align[i] === 'center' ? 'text-center' : table.align[i] === 'right' ? 'text-right' : 'text-left'
+      blocks.push(<div key={start} className="my-3 overflow-x-auto"><table className="min-w-full border-collapse text-left text-sm"><thead><tr>{table.header.map((cell, i) => <th key={i} className={`border border-slate-300 bg-slate-100 px-2 py-1 font-semibold dark:border-slate-700 dark:bg-slate-800 ${align(i)}`}>{inline(cell)}</th>)}</tr></thead><tbody>{table.rows.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i} className={`border border-slate-300 px-2 py-1 dark:border-slate-700 ${align(i)}`}>{inline(cell)}</td>)}</tr>)}</tbody></table></div>)
+      index = end
       continue
     }
     const item = listLine(line)
