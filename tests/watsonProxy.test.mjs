@@ -70,3 +70,29 @@ test('allows the skills endpoint', async () => {
     assert.deepEqual(await result.json(), { skills: [] })
   } finally { globalThis.fetch = original }
 })
+
+test('proxy allows the memory, projects, usage, and export paths and nothing else', async () => {
+  const original = globalThis.fetch
+  const seen = []
+  globalThis.fetch = async url => { seen.push(String(url)); return Response.json({ ok: true }) }
+  const id = '11111111-2222-3333-4444-555555555555'
+  try {
+    const { GET: read, PUT: write, DELETE: remove } = await import('../src/app/api/watson/[...path]/route.ts')
+    const ctx = path => ({ params: Promise.resolve({ path }) })
+    const req = (method = 'GET') => new Request('http://localhost/api/watson/x', { method, headers: method === 'PUT' ? { 'content-type': 'application/json' } : {}, body: method === 'PUT' ? '{}' : undefined })
+    assert.equal((await read(req(), ctx(['memory']))).status, 200)
+    assert.equal((await write(req('PUT'), ctx(['memory']))).status, 200)
+    assert.equal((await read(req(), ctx(['projects']))).status, 200)
+    assert.equal((await read(req(), ctx(['projects', id]))).status, 200)
+    assert.equal((await write(req('PUT'), ctx(['projects', id]))).status, 200)
+    assert.equal((await remove(req('DELETE'), ctx(['projects', id]))).status, 200)
+    assert.equal((await read(req(), ctx(['usage']))).status, 200)
+    assert.equal((await read(req(), ctx(['chats', id, 'export']))).status, 200)
+    assert.equal((await read(req(), ctx(['chats', id, 'other']))).status, 404)
+    assert.equal((await read(req(), ctx(['projects', 'not-a-uuid']))).status, 404)
+    assert.equal((await read(req(), ctx(['admin']))).status, 404)
+    assert.ok(seen.includes('http://127.0.0.1:10040/api/chats/' + id + '/export'))
+  } finally {
+    globalThis.fetch = original
+  }
+})

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { parseTheme, THEME_KEY, themeIsDark } from '@/app/watson/adminLogic'
 
 // System-preference-only counterpart to deaconTheme.ts's useDeaconTheme (which
 // adds a manual toggle + localStorage on top of a similar mechanism). Applies
@@ -18,7 +19,9 @@ import { useEffect } from 'react'
 export function useAutoTheme(): void {
   useEffect(() => {
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = (isDark: boolean) => document.documentElement.classList.toggle('dark', isDark)
+    // Watson's own Theme setting (watson-theme: light or dark) wins over the device; "system" or unset follows the device.
+    const choice = parseTheme(localStorage.getItem(THEME_KEY))
+    const apply = (isDark: boolean) => document.documentElement.classList.toggle('dark', themeIsDark(choice, isDark))
     const onChange = (e: MediaQueryListEvent) => apply(e.matches)
 
     apply(mql.matches)
