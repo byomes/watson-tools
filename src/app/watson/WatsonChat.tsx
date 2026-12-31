@@ -6,16 +6,21 @@ import Link from 'next/link'
 import Markdown from './Markdown'
 import Composer, { type Attachment, type ChatTools } from './Composer'
 import { readDraft, writeDraft, type Skill } from './composerLogic'
+import {
+  activeIndex, addVersion, branchChat, editLastUser, groupChats, lastUserIndex, queueNext, setFeedback,
+  shortcutAction, showVersion, STARTERS, toggleStar, versionsOf, type ChatLike, type MessageLike,
+} from './chatLogic'
 import { useAutoTheme } from '@/lib/useAutoTheme'
 import { parseLines, replyNote, type ChatEvent } from './stream'
 
-type Message = { id: string; role: 'user' | 'assistant'; content: string; note?: string; at: string; attachments?: Attachment[] }
-type Chat = { id: string; title: string; model: string; updated_at: string; session_id?: string; pinned?: boolean; archived?: boolean; messages: Message[] }
+type Message = MessageLike & { attachments?: Attachment[] }
+type Chat = ChatLike<Message> & { session_id?: string; temporary?: boolean }
 type Summary = Pick<Chat, 'id' | 'title' | 'model' | 'updated_at' | 'pinned' | 'archived'>
 const GearIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01A1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" /></svg>
 type Model = { id: string; name: string; vision?: boolean }
 type Recognition = { start: () => void; stop: () => void; onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; continuous: boolean; interimResults: boolean }
 type RecognitionWindow = Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }
+type Turn = { base: Chat; text: string; model: string; attachments: Attachment[]; replacing?: Message; sessionId: string }
 
 const api = '/api/watson'
 const now = () => new Date().toISOString()
@@ -60,19 +65,25 @@ export default function WatsonChat() {
   const [listening, setListening] = useState(false)
   const recognition = useRef<Recognition | null>(null)
   const endRef = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   const selectedRef = useRef<string | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [retryModel, setRetryModel] = useState('')
+  const [queue, setQueue] = useState<string[]>([])
+  const queueRef = useRef<string[]>([])
 
   const showChat = (value: Chat | null) => {
     if (selectedRef.current !== (value?.id || null)) {
-      setDraft(value ? readDraft(localStorage, value.id) : '')
+      setDraft(value && !value.temporary ? readDraft(localStorage, value.id) : '')
       setAttachments([])
       setNotice('')
+      setEditingId(null)
     }
     chatRef.current = value; selectedRef.current = value?.id || null; setChat(value)
   }
   const changeDraft = (value: string) => {
     setDraft(value)
-    if (selectedRef.current) writeDraft(localStorage, selectedRef.current, value)
+    if (selectedRef.current && !chatRef.current?.temporary) writeDraft(localStorage, selectedRef.current, value)
   }
   const refresh = useCallback(async () => {
     if (sendingRef.current) return
@@ -81,7 +92,7 @@ export default function WatsonChat() {
       if (sendingRef.current) return
       setSummaries(list)
       const id = selectedRef.current
-      if (id) {
+      if (id && !chatRef.current?.temporary) {
         if (list.some(item => item.id === id)) {
           const latest = await json<Chat>(`${api}/chats/${id}`)
           if (selectedRef.current === id && !sendingRef.current) showChat(latest)
@@ -146,14 +157,36 @@ export default function WatsonChat() {
 
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }) }, [chat?.messages.length, stream, sending])
 
+  // Keyboard shortcuts: Ctrl/Cmd+Shift+O new chat, Ctrl/Cmd+K search, Ctrl/Cmd+, settings, Escape closes panels.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (settings) setSettings(false)
+        else if (drawer) setDrawer(false)
+        return
+      }
+      const action = shortcutAction(event)
+      if (!action) return
+      event.preventDefault()
+      if (action === 'new') void create()
+      if (action === 'search') { setDrawer(true); setTimeout(() => searchRef.current?.focus(), 0) }
+      if (action === 'settings') setSettings(true)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // create reads refs and models only; re-binding on every render is unnecessary.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings, drawer, models])
+
   async function save(value: Chat) {
+    if (value.temporary) return // Temporary chats never reach the server.
     await request(`${api}/chats/${value.id}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(value) })
     setSummaries(current => [{ id: value.id, title: value.title, model: value.model, updated_at: value.updated_at, pinned: value.pinned === true, archived: value.archived === true }, ...current.filter(item => item.id !== value.id)].sort((a, b) => b.updated_at.localeCompare(a.updated_at)))
   }
 
-  async function create() {
+  async function create(temporary = false) {
     if (sendingRef.current) return
-    const value = newChat(localStorage.getItem('watson-last-model') || models[0]?.id || '')
+    const value = { ...newChat(localStorage.getItem('watson-last-model') || models[0]?.id || ''), ...(temporary ? { temporary: true, title: 'Temporary chat' } : {}) }
     try { await save(value); showChat(value); setDrawer(false); setError('') }
     catch { setError('Could not create chat') }
   }
@@ -232,27 +265,19 @@ export default function WatsonChat() {
     void request(`${api}/uploads/${id}`, { method: 'DELETE' }).catch(() => {})
   }
 
-  async function send(retry?: { text: string; base: Chat }) {
-    const text = retry ? retry.text : draft.trim()
-    const current = retry ? retry.base : chatRef.current
-    const selectedAttachments = retry ? current?.messages.at(-1)?.attachments || [] : attachments
-    if ((!text && !selectedAttachments.length) || !current || !current.model || sendingRef.current || listening || uploading) return
-    let model = current.model
-    if (selectedAttachments.some(item => item.kind === 'image') && !models.find(item => item.id === model)?.vision) {
+  // One model turn. `base` ends with the user message being answered. `replacing` is an assistant message
+  // that gets a new version (retry) instead of a new reply.
+  async function runTurn({ base, text, model: wanted, attachments: sent, replacing, sessionId }: Turn) {
+    let model = wanted
+    if (sent.some(item => item.kind === 'image') && !models.find(item => item.id === model)?.vision) {
       const vision = models.find(item => item.vision)
       if (!vision) { setError('No vision model is available for this image.'); return }
       model = vision.id
       setNotice(`Switched to ${vision.name} for the image.`)
     }
-    // For a retry, base already ends with the user message, so history stops before it.
-    const prior = retry ? current.messages.slice(0, -1) : current.messages
-    const history = prior.slice(-20).map(({ role, content }) => ({ role, content }))
-    const user: Message = { id: crypto.randomUUID(), role: 'user', content: text, at: now(), ...(selectedAttachments.length ? { attachments: selectedAttachments } : {}) }
-    const pending: Chat = retry
-      ? { ...current, model, session_id: crypto.randomUUID(), updated_at: now() }
-      : { ...current, model, title: current.messages.length ? current.title : titleFor(text || selectedAttachments[0].name), updated_at: now(), messages: [...current.messages, user] }
+    const history = base.messages.slice(0, -1).slice(-20).map(({ role, content }) => ({ role, content }))
+    const pending: Chat = { ...base, model, session_id: sessionId, updated_at: now() }
     showChat(pending)
-    if (!retry) { changeDraft(''); setAttachments([]) }
     setStream('')
     setError('')
     setSending(true)
@@ -262,8 +287,11 @@ export default function WatsonChat() {
     let completed: Chat | null = null
     const controller = new AbortController()
     abortRef.current = controller
+    const attach = (reply: Message, content: string, note?: string) => replacing
+      ? addVersion(replacing, { content, note, at: now() })
+      : reply
     try {
-      const response = await fetch(`${api}/chat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transcript: text, model: pending.model, session_id: pending.session_id, identity, history, attachments: selectedAttachments.map(({ id }) => ({ id })), tools }), signal: controller.signal })
+      const response = await fetch(`${api}/chat`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transcript: text, model, session_id: sessionId, identity, history, attachments: sent.map(({ id }) => ({ id })), tools, ...(base.id ? { chat_id: base.id } : {}) }), signal: controller.signal })
       if (!response.ok || !response.body) throw new Error(`Watson returned ${response.status}`)
       const reader = response.body.getReader()
       const decoder = new TextDecoder()
@@ -283,7 +311,8 @@ export default function WatsonChat() {
       parseLines(rest + decoder.decode() + '\n').events.forEach(handle)
       if (!done) throw new Error('Watson ended the reply early')
       const result: Extract<ChatEvent, { type: 'done' }> = done
-      completed = { ...pending, session_id: result.session_id || pending.session_id, updated_at: now(), messages: [...pending.messages, { id: crypto.randomUUID(), role: 'assistant', content: full, note: replyNote(result), at: now() }] }
+      const reply: Message = { id: replacing?.id ?? crypto.randomUUID(), role: 'assistant', content: full, note: replyNote(result), at: now() }
+      completed = { ...pending, session_id: result.session_id || sessionId, updated_at: now(), messages: [...base.messages, attach(reply, full, reply.note)] }
       await save(completed)
       showChat(completed)
       setStream('')
@@ -294,11 +323,96 @@ export default function WatsonChat() {
     } catch (cause) {
       if (controller.signal.aborted) {
         setNotice('Reply stopped.')
-        if (full) completed = { ...pending, updated_at: now(), messages: [...pending.messages, { id: crypto.randomUUID(), role: 'assistant', content: full, at: now() }] }
+        if (full) {
+          const partial: Message = { id: replacing?.id ?? crypto.randomUUID(), role: 'assistant', content: full, at: now() }
+          completed = { ...pending, updated_at: now(), messages: [...base.messages, replacing ? attach(partial, full) : partial] }
+        }
       } else setError(`Could not finish reply. ${cause instanceof Error ? cause.message : ''}`)
       try { await save(completed || pending); if (completed) showChat(completed) }
       catch { setError('Could not save chat. Check Tailscale.') }
-    } finally { abortRef.current = null; sendingRef.current = false; setSending(false); setStream('') }
+    } finally {
+      abortRef.current = null
+      sendingRef.current = false
+      setSending(false)
+      setStream('')
+      const { next, rest } = queueNext(queueRef.current)
+      queueRef.current = rest
+      setQueue(rest)
+      if (next !== undefined) setTimeout(() => { void send(next) }, 0)
+    }
+  }
+
+  // Send from the composer. While a reply streams, the text is queued and goes out after that reply.
+  async function send(queued?: string) {
+    const text = queued ?? draft.trim()
+    const current = chatRef.current
+    if (sendingRef.current && !queued) {
+      if (text && !attachments.length) {
+        queueRef.current = [...queueRef.current, text]
+        setQueue(queueRef.current)
+        changeDraft('')
+      }
+      return
+    }
+    const selectedAttachments = queued ? [] : attachments
+    if ((!text && !selectedAttachments.length) || !current || !current.model || sendingRef.current || listening || uploading) return
+    if (editingId) {
+      const edited = editLastUser(current.messages, text)
+      if (!edited) return
+      setEditingId(null)
+      if (!queued) { changeDraft(''); setAttachments([]) }
+      await runTurn({ base: { ...current, messages: edited }, text, model: current.model, attachments: edited[edited.length - 1].attachments ?? [], sessionId: crypto.randomUUID() })
+      return
+    }
+    const user: Message = { id: crypto.randomUUID(), role: 'user', content: text, at: now(), ...(selectedAttachments.length ? { attachments: selectedAttachments } : {}) }
+    const base: Chat = { ...current, title: current.messages.length ? current.title : titleFor(text || selectedAttachments[0].name), updated_at: now(), messages: [...current.messages, user] }
+    if (!queued) { changeDraft(''); setAttachments([]) }
+    await runTurn({ base, text, model: current.model, attachments: selectedAttachments, sessionId: current.session_id || crypto.randomUUID() })
+  }
+
+  function editMessage(message: Message) {
+    if (sendingRef.current) return
+    setEditingId(message.id)
+    changeDraft(message.content)
+  }
+
+  // Retry the reply to the user message just before `message`, on `model`. The old reply stays as a version.
+  function retryReply(message: Message) {
+    const current = chatRef.current
+    if (!current || sendingRef.current) return
+    const index = current.messages.indexOf(message)
+    const asked = index > 0 ? current.messages[index - 1] : null
+    if (!asked || asked.role !== 'user' || message.role !== 'assistant') return
+    speechSynthesis?.cancel()
+    setSpeakingId(null)
+    const model = retryModel || current.model
+    void runTurn({ base: { ...current, messages: current.messages.slice(0, index) }, text: asked.content, model, attachments: asked.attachments ?? [], replacing: message, sessionId: crypto.randomUUID() })
+  }
+
+  function showReplyVersion(message: Message, index: number) {
+    const current = chatRef.current
+    if (!current) return
+    const updated = { ...current, messages: current.messages.map(item => item.id === message.id ? showVersion(item, index) : item) }
+    showChat(updated)
+    void save(updated).catch(() => setError('Could not save version choice'))
+  }
+
+  function updateMessage(message: Message, change: (item: Message) => Message) {
+    const current = chatRef.current
+    if (!current || sendingRef.current) return
+    const updated = { ...current, updated_at: now(), messages: current.messages.map(item => item.id === message.id ? change(item) : item) }
+    showChat(updated)
+    void save(updated).catch(() => setError('Could not save message'))
+  }
+
+  async function branchFrom(message: Message) {
+    const current = chatRef.current
+    if (!current || sendingRef.current || current.temporary) return
+    const branch = branchChat(current, message.id, { id: crypto.randomUUID(), now: now(), makeId: () => crypto.randomUUID() })
+    if (!branch) return
+    const value = { ...branch, session_id: crypto.randomUUID() } as Chat
+    try { await save(value); showChat(value); setDrawer(false); setError(''); setNotice('Branched into a new chat.') }
+    catch { setError('Could not branch chat') }
   }
 
   const [copiedId, setCopiedId] = useState<string | null>(null)
@@ -329,17 +443,6 @@ export default function WatsonChat() {
     speechSynthesis.speak(utterance)
   }
 
-  function retryLast() {
-    const current = chatRef.current
-    if (!current || sendingRef.current || current.messages.length < 2) return
-    const last = current.messages[current.messages.length - 1]
-    const asked = current.messages[current.messages.length - 2]
-    if (last.role !== 'assistant' || asked.role !== 'user') return
-    speechSynthesis?.cancel()
-    setSpeakingId(null)
-    void send({ text: asked.content, base: { ...current, messages: current.messages.slice(0, -1) } })
-  }
-
   function toggleMic() {
     if (listening) { recognition.current?.stop(); return }
     const browser = window as RecognitionWindow
@@ -356,20 +459,29 @@ export default function WatsonChat() {
     instance.start()
   }
 
+  const lastIndex = chat ? chat.messages.length - 1 : -1
+  const lastUser = chat ? lastUserIndex(chat.messages) : -1
+  const groups = groupChats(summaries, new Date())
+  const actionClass = 'rounded-md px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800'
+
   return <div className="flex h-[calc(100dvh-3.5rem)] min-h-[340px] bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     {drawer && <button className="fixed inset-0 z-20 bg-black/40 md:hidden" aria-label="Close chats" onClick={() => setDrawer(false)} />}
     <aside className={`${drawer ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-slate-200 bg-slate-50 pt-14 transition-transform dark:border-slate-800 dark:bg-slate-900 md:static md:translate-x-0 md:pt-0`}>
-      <div className="flex items-center gap-2 p-3"><button onClick={create} className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-left font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">+ New chat</button><button className="px-2 md:hidden" onClick={() => setDrawer(false)} aria-label="Close chats">✕</button></div>
-      <div className="px-3 pb-2"><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search chats" aria-label="Search chats" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></div>
-      {results !== null ? <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{results.length === 0 ? <p className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400">No matches.</p> : results.map(item => <button key={item.id} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setQuery(''); void open(item.id) }}><div className="truncate text-sm font-medium">{item.title || 'New chat'}{item.archived ? ' (archived)' : ''}</div>{item.snippet && <div className="truncate text-xs text-slate-600 dark:text-slate-400">{item.snippet}</div>}</button>)}</div> : <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{[...summaries].filter(item => !item.archived).sort((a, b) => Number(b.pinned === true) - Number(a.pinned === true) || b.updated_at.localeCompare(a.updated_at)).map(item => <div key={item.id} className={`relative flex items-center rounded-lg ${chat?.id === item.id ? 'bg-slate-200 dark:bg-slate-800' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}><button className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm" onClick={() => open(item.id)}>{item.pinned && <span aria-label="Pinned" title="Pinned">📌 </span>}{item.title || 'New chat'}</button><button className="px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label={`Menu for ${item.title}`} aria-haspopup="menu" aria-expanded={menuId === item.id} onClick={() => setMenuId(menuId === item.id ? null : item.id)}>⋯</button>{menuId === item.id && <><button className="fixed inset-0 z-40 cursor-default" aria-label="Close menu" onClick={() => setMenuId(null)} /><div role="menu" className="absolute right-2 top-full z-50 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900"><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); rename(item) }}>Rename</button><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void patchChat(item.id, { pinned: !item.pinned }) }}>{item.pinned ? 'Unpin' : 'Pin'}</button><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void patchChat(item.id, { archived: true, pinned: false }) }}>Archive</button><button role="menuitem" className="block w-full px-3 py-2 text-left text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void remove(item.id) }}>Delete</button></div></>}</div>)}</div>}
+      <div className="flex items-center gap-2 p-3"><button onClick={() => void create()} className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-left font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800" title="New chat (Ctrl or Cmd + Shift + O)">+ New chat</button><button className="px-2 md:hidden" onClick={() => setDrawer(false)} aria-label="Close chats">✕</button></div>
+      <div className="px-3 pb-2"><input ref={searchRef} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search chats (Ctrl or Cmd + K)" aria-label="Search chats" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-950" /></div>
+      {results !== null ? <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{results.length === 0 ? <p className="px-3 py-2 text-sm text-slate-600 dark:text-slate-400">No matches.</p> : results.map(item => <button key={item.id} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setQuery(''); void open(item.id) }}><div className="truncate text-sm font-medium">{item.title || 'New chat'}{item.archived ? ' (archived)' : ''}</div>{item.snippet && <div className="truncate text-xs text-slate-600 dark:text-slate-400">{item.snippet}</div>}</button>)}</div> : <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">{groups.map(group => <div key={group.name} className="mb-2"><h2 className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{group.name}</h2>{group.items.map(item => <div key={item.id} className={`relative flex items-center rounded-lg ${chat?.id === item.id ? 'bg-slate-200 dark:bg-slate-800' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}><button className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm" onClick={() => open(item.id)}>{item.pinned && <span aria-label="Pinned" title="Pinned">📌 </span>}{item.title || 'New chat'}</button><button className="px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label={`Menu for ${item.title}`} aria-haspopup="menu" aria-expanded={menuId === item.id} onClick={() => setMenuId(menuId === item.id ? null : item.id)}>⋯</button>{menuId === item.id && <><button className="fixed inset-0 z-40 cursor-default" aria-label="Close menu" onClick={() => setMenuId(null)} /><div role="menu" className="absolute right-2 top-full z-50 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900"><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); rename(item) }}>Rename</button><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void patchChat(item.id, { pinned: !item.pinned }) }}>{item.pinned ? 'Unpin' : 'Pin'}</button><button role="menuitem" className="block w-full px-3 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void patchChat(item.id, { archived: true, pinned: false }) }}>Archive</button><button role="menuitem" className="block w-full px-3 py-2 text-left text-red-600 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => { setMenuId(null); void remove(item.id) }}>Delete</button></div></>}</div>)}</div>)}</div>}
       <Link href="/watson/tools" onClick={() => setDrawer(false)} className="border-t border-slate-200 px-5 py-4 text-left text-sm hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800">Tools and skills</Link>
       <button onClick={() => { setSettings(true); setDrawer(false) }} className="border-t border-slate-200 px-5 py-4 text-left text-sm dark:border-slate-800"><span className="inline-flex items-center gap-2"><GearIcon /> Settings</span></button>
     </aside>
     <main className="flex min-w-0 flex-1 flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 px-4 dark:border-slate-800"><button className="md:hidden" aria-label="Open chats" onClick={() => setDrawer(true)}>☰</button><span className="min-w-0 flex-1 truncate font-medium">{chat?.title || 'Watson chat'}</span>{chat && <select aria-label="Model" value={chat.model} onChange={event => changeModel(event.target.value)} className="max-w-36 rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-900 sm:max-w-64"><option value="">Choose model</option>{models.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}</select>}<button aria-label="Settings" onClick={() => setSettings(true)} className="p-1"><GearIcon /></button></div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6"><div className="mx-auto max-w-3xl space-y-6">{!chat && <div className="pt-[15vh] text-center"><h1 className="text-3xl font-semibold">Talk with Watson</h1><p className="mt-3 text-slate-600 dark:text-slate-400">Open a chat or start a new one.</p><button className="mt-5 rounded-xl bg-[#064C7C] px-5 py-2 text-white" onClick={create}>New chat</button></div>}{chat?.messages.map(message => <div key={message.id} className={message.role === 'user' ? 'flex justify-end' : ''}><div className={message.role === 'user' ? 'max-w-[90%] whitespace-pre-wrap rounded-2xl bg-slate-100 px-4 py-3 dark:bg-slate-800' : 'max-w-full'}>{message.role === 'assistant' ? <><div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Watson</div><Markdown source={message.content} />{message.note && <div className="mt-2 text-xs text-slate-600 dark:text-slate-400">{message.note}</div>}<div className="mt-1 flex items-center gap-1 text-slate-600 dark:text-slate-400"><button className="rounded-md px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => void copyMessage(message)} aria-label="Copy reply">{copiedId === message.id ? 'Copied' : 'Copy'}</button><button className="rounded-md px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => speakMessage(message)} aria-label={speakingId === message.id ? 'Stop reading' : 'Read reply aloud'}>{speakingId === message.id ? 'Stop' : 'Read aloud'}</button>{message === chat.messages[chat.messages.length - 1] && !sending && <button className="rounded-md px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" onClick={retryLast} aria-label="Retry reply">Retry</button>}</div></> : <>{message.content && <div>{message.content}</div>}{message.attachments?.map(item => <a key={item.id} href={`${api}/uploads/${item.id}`} target="_blank" rel="noreferrer" className="mt-2 block text-sm text-[#064C7C] underline dark:text-sky-300">{item.kind === "image" ? <Image unoptimized src={`${api}/uploads/${item.id}`} alt={item.name} width={320} height={192} className="max-h-48 max-w-full rounded-lg object-contain" /> : item.name}</a>)}</>}</div></div>)}{sending && <div><div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Watson</div>{stream ? <Markdown source={stream} /> : <span className="text-sm text-slate-600 dark:text-slate-400">Thinking...</span>}</div>}{notice && <p role="status" className="text-sm text-sky-700 dark:text-sky-300">{notice}</p>}{error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}<div ref={endRef} /></div></div>
-      {chat && <><Composer draft={draft} onDraft={changeDraft} attachments={attachments} uploading={uploading} onFiles={files => void addFiles(files)} onRemove={removeAttachment} skills={skills} tools={tools} onTools={setTools} onNewChat={() => void create()} sending={sending} listening={listening} modelReady={!!chat.model} onSend={() => void send()} onStop={() => abortRef.current?.abort()} onMic={toggleMic} /></>}
+      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 px-4 dark:border-slate-800"><button className="md:hidden" aria-label="Open chats" onClick={() => setDrawer(true)}>☰</button><span className="min-w-0 flex-1 truncate font-medium">{chat?.title || 'Watson chat'}</span>{chat?.temporary && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">Temporary, not saved</span>}{chat && !chat.temporary && <button className="shrink-0 rounded-lg px-2 py-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 sm:px-3" onClick={() => void create(true)} disabled={sending} title="A chat that is not saved">Temporary</button>}{chat && <select aria-label="Model" value={chat.model} onChange={event => changeModel(event.target.value)} className="max-w-36 rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-900 sm:max-w-64"><option value="">Choose model</option>{models.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}</select>}<button aria-label="Settings" onClick={() => setSettings(true)} className="p-1"><GearIcon /></button></div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6"><div className="mx-auto max-w-3xl space-y-6">{!chat && <div className="pt-[15vh] text-center"><h1 className="text-3xl font-semibold">Talk with Watson</h1><p className="mt-3 text-slate-600 dark:text-slate-400">Open a chat or start a new one.</p><button className="mt-5 rounded-xl bg-[#064C7C] px-5 py-2 text-white" onClick={() => void create()}>New chat</button></div>}
+        {chat && chat.messages.length === 0 && !sending && <div className="pt-[10vh] text-center"><h1 className="text-2xl font-semibold">{chat.temporary ? 'Temporary chat' : 'What can Watson help with?'}</h1><div className="mt-5 flex flex-wrap justify-center gap-2">{STARTERS.map(text => <button key={text} className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800" onClick={() => changeDraft(text)}>{text}</button>)}</div></div>}
+        {chat?.messages.map((message, index) => { const versions = versionsOf(message); const active = activeIndex(message); return <div key={message.id} className={message.role === 'user' ? 'flex justify-end' : ''}><div className={message.role === 'user' ? 'max-w-[90%] whitespace-pre-wrap rounded-2xl bg-slate-100 px-4 py-3 dark:bg-slate-800' : 'max-w-full'}>{message.role === 'assistant' ? <><div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Watson{message.starred && <span aria-label="Starred" title="Starred"> ★</span>}</div><Markdown source={message.content} />{message.note && <div className="mt-2 text-xs text-slate-600 dark:text-slate-400">{message.note}</div>}<div className="mt-1 flex flex-wrap items-center gap-1 text-slate-600 dark:text-slate-400"><button className={actionClass} onClick={() => void copyMessage(message)} aria-label="Copy reply">{copiedId === message.id ? 'Copied' : 'Copy'}</button><button className={actionClass} onClick={() => speakMessage(message)} aria-label={speakingId === message.id ? 'Stop reading' : 'Read reply aloud'}>{speakingId === message.id ? 'Stop' : 'Read aloud'}</button><button className={`${actionClass} ${message.feedback === 'up' ? 'text-[#064C7C] dark:text-sky-300' : ''}`} aria-pressed={message.feedback === 'up'} aria-label="Thumbs up" onClick={() => updateMessage(message, item => setFeedback(item, 'up'))}>👍</button><button className={`${actionClass} ${message.feedback === 'down' ? 'text-[#064C7C] dark:text-sky-300' : ''}`} aria-pressed={message.feedback === 'down'} aria-label="Thumbs down" onClick={() => updateMessage(message, item => setFeedback(item, 'down'))}>👎</button><button className={actionClass} aria-pressed={message.starred === true} aria-label={message.starred ? 'Unstar reply' : 'Star reply'} onClick={() => updateMessage(message, toggleStar)}>{message.starred ? '★' : '☆'}</button><button className={actionClass} onClick={() => void branchFrom(message)} aria-label="Branch chat from this reply">Branch</button>{versions.length > 1 && <span className="flex items-center gap-1 text-xs" aria-label="Reply versions"><button className={actionClass} disabled={active === 0} onClick={() => showReplyVersion(message, active - 1)} aria-label="Previous version">‹</button>{active + 1}/{versions.length}<button className={actionClass} disabled={active === versions.length - 1} onClick={() => showReplyVersion(message, active + 1)} aria-label="Next version">›</button></span>}{index === lastIndex && !sending && index > 0 && <span className="flex items-center gap-1"><button className={actionClass} onClick={() => retryReply(message)} aria-label="Retry reply">Retry</button><select aria-label="Retry with model" value={retryModel || chat.model} onChange={event => setRetryModel(event.target.value)} className="max-w-32 rounded-md border border-slate-300 bg-white px-1 py-0.5 text-xs dark:border-slate-700 dark:bg-slate-900">{models.map(model => <option value={model.id} key={model.id}>{model.name}</option>)}</select></span>}</div></> : <>{message.content && <div>{message.content}</div>}{message.attachments?.map(item => <a key={item.id} href={`${api}/uploads/${item.id}`} target="_blank" rel="noreferrer" className="mt-2 block text-sm text-[#064C7C] underline dark:text-sky-300">{item.kind === "image" ? <Image unoptimized src={`${api}/uploads/${item.id}`} alt={item.name} width={320} height={192} className="max-h-48 max-w-full rounded-lg object-contain" /> : item.name}</a>)}{index === lastUser && !sending && <div className="mt-1 flex justify-end"><button className={actionClass} onClick={() => editMessage(message)} aria-label="Edit last message">Edit</button></div>}</>}</div></div> })}
+        {sending && <div><div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Watson</div>{stream ? <Markdown source={stream} /> : <span className="text-sm text-slate-600 dark:text-slate-400">Thinking...</span>}</div>}
+        {notice && <p role="status" className="text-sm text-sky-700 dark:text-sky-300">{notice}</p>}{error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}<div ref={endRef} /></div></div>
+      {chat && <>{editingId && <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 pt-2 text-sm text-sky-800 dark:text-sky-200"><span className="flex-1">Editing your last message. Sending re-runs the reply.</span><button className="underline" onClick={() => { setEditingId(null); changeDraft('') }}>Cancel edit</button></div>}{queue.length > 0 && <div className="mx-auto w-full max-w-3xl space-y-1 px-3 pt-2 text-sm text-slate-600 dark:text-slate-400" aria-label="Queued messages">{queue.map((item, index) => <div key={`${index}-${item}`} className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1 dark:bg-slate-800"><span className="min-w-0 flex-1 truncate">Queued: {item}</span><button className="underline" onClick={() => { queueRef.current = queueRef.current.filter((_, i) => i !== index); setQueue(queueRef.current) }}>Remove</button></div>)}</div>}<Composer draft={draft} onDraft={changeDraft} attachments={attachments} uploading={uploading} onFiles={files => void addFiles(files)} onRemove={removeAttachment} skills={skills} tools={tools} onTools={setTools} onNewChat={() => void create()} sending={sending} listening={listening} modelReady={!!chat.model} onSend={() => void send()} onStop={() => abortRef.current?.abort()} onMic={toggleMic} /></>}
     </main>
-    {settings && <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4"><section role="dialog" aria-modal="true" aria-label="Settings" className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl dark:bg-slate-900"><div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">Settings</h2><button onClick={() => setSettings(false)} aria-label="Close settings">✕</button></div><label htmlFor="identity" className="mb-2 block text-sm font-medium">Identity</label><textarea id="identity" rows={5} value={identity} onChange={event => { setIdentity(event.target.value); localStorage.setItem('watson-identity', event.target.value); saveSharedIdentity(event.target.value) }} className="w-full rounded-lg border border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-950" /><label className="mt-4 flex items-center gap-3 text-sm"><input type="checkbox" checked={readAloud} onChange={event => { setReadAloud(event.target.checked); localStorage.setItem('watson-read-aloud', String(event.target.checked)); if (!event.target.checked) speechSynthesis.cancel() }} /> Read replies aloud</label>{(() => { const archived = summaries.filter(item => item.archived); return <div className="mt-5"><h3 className="mb-2 text-sm font-medium">Archived chats ({archived.length})</h3>{archived.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">Nothing archived.</p> : <ul className="max-h-48 space-y-1 overflow-y-auto">{archived.map(item => <li key={item.id} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-1 text-sm dark:bg-slate-800"><button className="min-w-0 flex-1 truncate py-1 text-left" onClick={() => { setSettings(false); void open(item.id) }}>{item.title || 'New chat'}</button><button className="py-1 text-[#064C7C] dark:text-sky-300" onClick={() => void patchChat(item.id, { archived: false })}>Unarchive</button><button className="py-1 text-red-600" onClick={() => void remove(item.id)}>Delete</button></li>)}</ul>}</div> })()}<button onClick={() => setSettings(false)} className="mt-6 rounded-lg bg-[#064C7C] px-4 py-2 text-white">Done</button></section></div>}
+    {settings && <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4"><section role="dialog" aria-modal="true" aria-label="Settings" className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl dark:bg-slate-900"><div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold">Settings</h2><button onClick={() => setSettings(false)} aria-label="Close settings">✕</button></div><label htmlFor="identity" className="mb-2 block text-sm font-medium">Identity</label><textarea id="identity" rows={5} value={identity} onChange={event => { setIdentity(event.target.value); localStorage.setItem('watson-identity', event.target.value); saveSharedIdentity(event.target.value) }} className="w-full rounded-lg border border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-950" /><label className="mt-4 flex items-center gap-3 text-sm"><input type="checkbox" checked={readAloud} onChange={event => { setReadAloud(event.target.checked); localStorage.setItem('watson-read-aloud', String(event.target.checked)); if (!event.target.checked) speechSynthesis.cancel() }} /> Read replies aloud</label>{(() => { const archived = summaries.filter(item => item.archived); return <div className="mt-5"><h3 className="mb-2 text-sm font-medium">Archived chats ({archived.length})</h3>{archived.length === 0 ? <p className="text-sm text-slate-600 dark:text-slate-400">Nothing archived.</p> : <ul className="max-h-48 space-y-1 overflow-y-auto">{archived.map(item => <li key={item.id} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-1 text-sm dark:bg-slate-800"><button className="min-w-0 flex-1 truncate py-1 text-left" onClick={() => { setSettings(false); void open(item.id) }}>{item.title || 'New chat'}</button><button className="py-1 text-[#064C7C] dark:text-sky-300" onClick={() => void patchChat(item.id, { archived: false })}>Unarchive</button><button className="py-1 text-red-600" onClick={() => void remove(item.id)}>Delete</button></li>)}</ul>}</div> })()}<p className="mt-5 text-xs text-slate-600 dark:text-slate-400">Shortcuts: Ctrl or Cmd + Shift + O new chat, Ctrl or Cmd + K search, Ctrl or Cmd + , settings, Esc closes.</p><button onClick={() => setSettings(false)} className="mt-6 rounded-lg bg-[#064C7C] px-4 py-2 text-white">Done</button></section></div>}
   </div>
 }
